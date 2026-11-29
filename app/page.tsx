@@ -1789,14 +1789,13 @@ function HomeContent() {
               <div className={styles.memberInfo}>
                 <h3 className={styles.memberName}>Rahel</h3>
                 <span className={styles.memberRole}>
-                  Lead Web Developer & Creative Technologist
+                  Lead Web Developer & Software Engineer
                 </span>
                 <p className={styles.memberBio}>
-                  Full-stack developer and visual designer with 11+ years of
-                  experience building interactive web applications, automated
-                  media workflows, and brand systems. At BuyFacts, he architects
-                  the core web platform and interactive decision tools including
-                  TRIAD, Rule of Three Builder, and Cubicon.
+                  Habibur R. Rahel is a full-stack web developer and software
+                  engineer with a focus on building scalable and efficient web
+                  applications. He has experience in front-end and back-end
+                  development, database management, and cloud services.
                 </p>
               </div>
             </div>
