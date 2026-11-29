@@ -1789,13 +1789,14 @@ function HomeContent() {
               <div className={styles.memberInfo}>
                 <h3 className={styles.memberName}>Rahel</h3>
                 <span className={styles.memberRole}>
-                  Full-Stack Web Development
+                  Lead Web Developer & Creative Technologist
                 </span>
                 <p className={styles.memberBio}>
-                  Rahel is a full-stack web developer and software engineer with
-                  a focus on building scalable and efficient web applications.
-                  He has experience in front-end and back-end development,
-                  database management, and cloud services.
+                  Full-stack developer and visual designer with 11+ years of
+                  experience building interactive web applications, automated
+                  media workflows, and brand systems. At BuyFacts, he architects
+                  the core web platform and interactive decision tools including
+                  TRIAD, Rule of Three Builder, and Cubicon.
                 </p>
               </div>
             </div>
