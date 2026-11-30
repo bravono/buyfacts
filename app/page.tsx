@@ -1789,13 +1789,13 @@ function HomeContent() {
               <div className={styles.memberInfo}>
                 <h3 className={styles.memberName}>Rahel</h3>
                 <span className={styles.memberRole}>
-                  Full-Stack Web Development
+                  Lead Web Developer & Software Engineer
                 </span>
                 <p className={styles.memberBio}>
-                  Rahel is a full-stack web developer and software engineer with
-                  a focus on building scalable and efficient web applications.
-                  He has experience in front-end and back-end development,
-                  database management, and cloud services.
+                  Habibur R. Rahel is a full-stack web developer and software
+                  engineer with a focus on building scalable and efficient web
+                  applications. He has experience in front-end and back-end
+                  development, database management, and cloud services.
                 </p>
               </div>
             </div>
