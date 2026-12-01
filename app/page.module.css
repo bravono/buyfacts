@@ -1009,6 +1009,14 @@
   margin: 0.5rem 0 0 0;
 }
 
+.aboutHighlightBasis {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 0.6rem 0 0 0;
+}
+
 .aboutPillarsGrid {
   display: flex;
   flex-direction: column;
