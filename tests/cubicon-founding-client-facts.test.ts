@@ -35,7 +35,7 @@ test("Cubicon Founding Client Facts & Sections Verification Suite", async (t) =>
     // Body copy with invitation details
     assert.ok(
       normalizedContent.includes("BuyFacts is inviting qualified organizations to become the first users of") &&
-        normalizedContent.includes("Cubriton") &&
+         normalizedContent.includes("Cubicon") &&
         normalizedContent.includes("revolutionary validation method, designed to insure genuine human survey participation prior to pending commercial launch."),
       "Must include exact body copy for founding client invitation"
     );
@@ -145,10 +145,10 @@ test("Cubicon Founding Client Facts & Sections Verification Suite", async (t) =>
     );
   });
 
-  await t.test("4. FOUNDATION CLIENT REQUIREMENTS Section Copy Verification", () => {
+  await t.test("4. FOUNDING CLIENT REQUIREMENTS Section Copy Verification", () => {
     assert.ok(
-      normalizedContent.includes("Foundation Client Requirements"),
-      "Must include 'Foundation Client Requirements' heading"
+      normalizedContent.includes("Founding Client Requirements"),
+      "Must include 'Founding Client Requirements' heading"
     );
 
     // Requirement 1: US Headquarter B-2-B Organization
@@ -165,8 +165,14 @@ test("Cubicon Founding Client Facts & Sections Verification Suite", async (t) =>
       "Must include Requirement 2: $100 fee is payable in advance and nonrefundable"
     );
     assert.ok(
-      !normalizedContent.includes("fully refundable"),
+      !normalizedContent.includes("fully refundable") &&
+        !normalizedContent.includes("Refund Guarantee"),
       "Must not promise a refund"
+    );
+    assert.ok(
+      !normalizedContent.includes("Cubitron") &&
+        !normalizedContent.includes("Cubriton"),
+      "Misspellings Cubitron/Cubriton must be removed"
     );
 
     // Requirement 3: 60-day start requirement
