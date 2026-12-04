@@ -179,7 +179,7 @@ function HomeContent() {
       id: "faster-digital-asset-creation",
       title: "Faster Digital Asset Creation",
       tagline:
-        "Research Libs gives marketers a traditional survey plus a cost-free story-based version that turns survey participants into storytellers. Storyline output adds stories to the facts, supports a twenty-fold increase in message recall, and speeds content creation.",
+        "Research Libs gives marketers a traditional survey plus a cost-free story-based version that turns survey participants into storytellers. Readers tend to remember stories better than explanatory text, according to a meta-analysis by Raymond Mar and colleagues covering more than 33,000 participants. Research Libs gives marketers a way to tell the story behind their survey findings.",
       href: "/research-lib",
       theme: "blue",
       fallbackIcon: <FileText size={20} />,
@@ -987,20 +987,7 @@ function HomeContent() {
                     size={18}
                     style={{ color: "var(--interactive-orange)" }}
                   />{" "}
-                  Risk-Free Taste Test
-                </div>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                  }}
-                >
-                  <ShieldCheck
-                    size={18}
-                    style={{ color: "var(--interactive-orange)" }}
-                  />{" "}
-                  100% Refund Guarantee
+                  Try Cubicon in your own survey for a total of $100
                 </div>
               </div>
             </div>
@@ -1099,12 +1086,15 @@ function HomeContent() {
                   </li>
                 </ul>
                 <p className={styles.aboutHighlightSummary}>
-                  Our methods are designed to reduce the effort required for
-                  directional insight, story-based content development, and
-                  research-driven marketing assets by at least 50 percent. That
-                  time savings matter because resource-constrained marketing
-                  organizations rarely need more work. They need better ways to
-                  get more value from the work they already do.
+                  Research Libs is designed to reduce the time marketers spend
+                  creating educational content from survey findings by up to 50
+                  percent. Saving that time matters because resource-constrained
+                  marketing organizations rarely need more work. They need
+                  better ways to get more value from the work they already do.
+                </p>
+                <p className={styles.aboutHighlightBasis}>
+                  Basis for the design goal: BuyFacts Prospective Client
+                  Interviews, 2026.
                 </p>
               </div>
 
@@ -1495,6 +1485,9 @@ function HomeContent() {
                       <option value="Survey Hosting Services">
                         Survey Hosting & Auditing
                       </option>
+                      <option value="Story-based Surveys">
+                        Story-based Surveys
+                      </option>
                       <option value="Founding Client Offer">
                         Founding Client Offer
                       </option>
@@ -1702,7 +1695,7 @@ function HomeContent() {
                 />
               </div>
               <div className={styles.memberInfo}>
-                <h3 className={styles.memberName}>Guduspa Kumar</h3>
+                <h3 className={styles.memberName}>Gunduspa Kumar</h3>
                 <span className={styles.memberRole}>
                   Super Intelligence (SI)
                   <br></br>

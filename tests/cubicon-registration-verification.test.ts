@@ -193,8 +193,14 @@ test("Cubicon Founding Client Registration Email Verification & Template Suite",
       "Must include wholesale price benefit"
     );
     assert.ok(
-      clientEmailContent.includes("100% Refund Guarantee"),
-      "Must include refund guarantee benefit"
+      clientEmailContent.includes(
+        "Taste Test:</strong> Try Cubicon in your own survey for a total of $100."
+      ),
+      "Must include the $100 taste test offer"
+    );
+    assert.ok(
+      !clientEmailContent.includes("100% Refund Guarantee"),
+      "Refund guarantee must be removed from the client confirmation email"
     );
   });
 
