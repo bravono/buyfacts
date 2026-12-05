@@ -108,12 +108,16 @@ test("Cubicon Founding Client Facts & Sections Verification Suite", async (t) =>
       "Must include 'Founding Client Benefits' heading"
     );
 
-    // Benefit 1: 30% Wholesale Pricing
+    // Benefit 1: Founding Client per-touch rate (replaces the old 30% wholesale claim)
     assert.ok(
       normalizedContent.includes(
-        "Permanent wholesale pricing 30% below current and future Cubicon prices"
+        "your starting rate for future Cubicon projects is $0.005 per touch (half a cent)"
       ),
-      "Must include Benefit 1: Permanent wholesale pricing 30% below current and future Cubicon prices"
+      "Must include Benefit 1: $0.005 per-touch Founding Client rate"
+    );
+    assert.ok(
+      !/wholesale/i.test(normalizedContent),
+      "Must not promise wholesale pricing (conflicts with the per-touch rate)"
     );
 
     // Benefit 2: Taste Test
@@ -153,17 +157,17 @@ test("Cubicon Founding Client Facts & Sections Verification Suite", async (t) =>
       "Must include Requirement 1: US headquarter B-2-B organization"
     );
 
-    // Requirement 2: $100 Taste Test (no refund guarantee; refund tied to bot detection removed)
+    // Requirement 2: $100 taste test, payable in advance and nonrefundable
     assert.ok(
       normalizedContent.includes(
-        "$100 investment to complete the trial taste test survey. Try Cubicon in your own survey for a total of $100. In tests to date, bot participation often exceeded 30%."
+        "The $100 fee is payable in advance and is nonrefundable."
       ),
-      "Must include Requirement 2: $100 taste test investment"
+      "Must include Requirement 2: $100 fee is payable in advance and nonrefundable"
     );
     assert.ok(
       !normalizedContent.includes("fully refundable") &&
         !normalizedContent.includes("Refund Guarantee"),
-      "Refund guarantee copy must be removed"
+      "Must not promise a refund"
     );
     assert.ok(
       !normalizedContent.includes("Cubitron") &&
@@ -173,9 +177,29 @@ test("Cubicon Founding Client Facts & Sections Verification Suite", async (t) =>
 
     // Requirement 3: 60-day start requirement
     assert.ok(
-      normalizedContent.includes("Survey or online must begin within 60 days of registration"),
+      normalizedContent.includes("Your project must begin within 60 days of purchase."),
       "Must include Requirement 3: 60-day start requirement"
     );
+  });
+
+  await t.test("4b. Homepage Founding Client banner uses Robert's verbatim copy", () => {
+    const homeContent = fs
+      .readFileSync(path.join(BUYFACTS_ROOT, "app", "page.tsx"), "utf-8")
+      .replace(/\s+/g, " ");
+    for (const line of [
+      "Become one of twelve Cubicon™ Founding Clients",
+      "Before you can feel confident in what survey participants tell you, you want to feel confident about who took part. Cubicon uses short visual puzzles designed to be straightforward for people and difficult for automated systems.",
+      "BuyFacts® is inviting twelve U.S.-headquartered B2B organizations to try Cubicon on an upcoming survey or online activity. For a total of $100, you can evaluate it on your own project. Afterward, you’ll receive a one-page summary showing how many validation attempts were made, how many were completed successfully, and what BuyFacts recommends for future use.",
+      "The $100 fee is payable in advance and is nonrefundable. Your project must begin within 60 days of purchase.",
+      "Your Price for Future Cubicon Projects",
+      "As a registered Founding Client, your starting rate for future Cubicon projects is $0.005 per touch (half a cent). Each attempt to complete a Cubicon puzzle counts as one touch, whether it succeeds or fails. If a participant tries twice, that counts as two touches.",
+      "Your per-touch rate may increase by no more than 10% over the previous year’s rate. This pricing benefit stays with you if you change employers and cannot be transferred to another person.",
+    ]) {
+      assert.ok(homeContent.includes(line), `Homepage must include: ${line.slice(0, 60)}...`);
+    }
+    for (const banned of ["30% Wholesale Discount", "Risk-Free Taste Test", "100% Refund Guarantee"]) {
+      assert.ok(!homeContent.includes(banned), `Homepage must not include '${banned}'`);
+    }
   });
 
   await t.test("5. Navigation Anchors and Target IDs Consistency", () => {

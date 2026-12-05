@@ -189,18 +189,12 @@ test("Cubicon Founding Client Registration Email Verification & Template Suite",
       "Must include Founding Client Privileges section"
     );
     assert.ok(
-      clientEmailContent.includes("30% Permanent Wholesale Price"),
-      "Must include wholesale price benefit"
+      clientEmailContent.includes("$0.005 Per-Touch Founding Rate"),
+      "Must include per-touch Founding Client rate benefit"
     );
     assert.ok(
-      clientEmailContent.includes(
-        "Taste Test:</strong> Try Cubicon in your own survey for a total of $100."
-      ),
-      "Must include the $100 taste test offer"
-    );
-    assert.ok(
-      !clientEmailContent.includes("100% Refund Guarantee"),
-      "Refund guarantee must be removed from the client confirmation email"
+      !clientEmailContent.includes("Wholesale") && !clientEmailContent.includes("Refund Guarantee"),
+      "Must not promise wholesale pricing or a refund guarantee"
     );
   });
 

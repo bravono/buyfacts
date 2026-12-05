@@ -182,15 +182,14 @@ export async function sendCubiconRegistrationEmails(data: CubiconRegistrationDat
                     Thank you for applying to the <strong>Cubicon Founding Client Program</strong>. We have received and confirmed your registration as an early founding partner.
                   </p>
                   <p style="margin: 0 0 18px 0; color: #cbd5e1; font-size: 15px; line-height: 1.6;">
-                    As a founding partner, your organization secures preferential lifetime wholesale rate locks, evaluation tools, and priority access to our 3D visual participant validation suite.
+                    As a founding partner, your organization secures a Founding Client per-touch rate, evaluation tools, and priority access to our 3D visual participant validation suite.
                   </p>
 
                   <div style="background-color: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 20px 24px; margin: 24px 0;">
                     <p style="margin: 0 0 12px 0; color: #38bdf8; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Your Founding Client Privileges</p>
                     <ul style="margin: 0; padding-left: 20px; color: #cbd5e1; font-size: 14px; line-height: 1.8;">
-                      <li><strong>30% Permanent Wholesale Price:</strong> Permanent list price lock below commercial launch rates.</li>
-                      <li><strong>Real-World Taste Test:</strong> Single-study validation evaluation on an upcoming survey project.</li>
-                      <li><strong>Taste Test:</strong> Try Cubicon in your own survey for a total of $100.</li>
+                      <li><strong>$0.005 Per-Touch Founding Rate:</strong> Your starting rate for future Cubicon projects is $0.005 per touch (half a cent), increasing by no more than 10% over the previous year’s rate.</li>
+                      <li><strong>Real-World Taste Test:</strong> For a total of $100, evaluate Cubicon on your own project. The $100 fee is payable in advance and is nonrefundable.</li>
                       <li><strong>Priority Roadmap Access:</strong> Early access to future BuyFacts innovations and method enhancements.</li>
                     </ul>
                   </div>

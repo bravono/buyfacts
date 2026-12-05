@@ -214,7 +214,7 @@ Handles Cubicon Founding Client Program applications (Section 8).
   - No database registration record or client confirmation emails are sent prematurely.
   - A tailored email verification request is dispatched to the user's business email with a 24-hour token.
   - Upon clicking the verification link (`/api/verify-email?token=...`), the registration is committed to `cubicon_registrations` and a personalized confirmation email is dispatched.
-  - Confirmation emails greet the registrant by name and detail their founding privileges (wholesale lock, $100 taste-test trial, priority roadmap access) while omitting raw technical registration metrics.
+  - Confirmation emails greet the registrant by name and detail their founding privileges ($0.005 per-touch Founding Client rate, $100 nonrefundable taste test, priority roadmap access) while omitting raw technical registration metrics.
 
 #### `POST /api/cubicon-feedback`
 Records non-anonymous user feedback and star rating (Section 9.4).
@@ -838,8 +838,8 @@ The interactive 3D spatial solver is embedded via an `iframe` at `/cubicon` from
     - **Interactive Viewport**: 1-minute video preview and embedded 3D spatial puzzle solver.
     - **Cubicon Founding Client Invitation** (`#founding-client-invitation`): Invitation statement for qualified organizations to become first users of revolutionary validation methods prior to commercial launch, featuring dual action buttons for "Apply Now" (scrolling to `#founding-client`) and "Founding Client Benefits" (scrolling to `#founding-client-benefits`).
     - **Why We Created Cubicon**: Addressing bot pollution in online research through visual validation methods and delivering real data from real people.
-    - **Founding Client Benefits** (`#founding-client-benefits`): 30% permanent wholesale pricing, real-world project taste test, referral bonus, and priority access to future enhancements.
-    - **Founding Client Requirements**: US headquartered B2B registration, $100 taste test trial ("Try Cubicon in your own survey for a total of $100"), and 60-day project commencement window.
+    - **Founding Client Benefits** (`#founding-client-benefits`): $0.005 per-touch Founding Client rate (max 10% annual increase), real-world project taste test, referral bonus, and priority access to future enhancements.
+    - **Foundation Client Requirements**: US headquartered B2B registration, $100 taste test payable in advance and nonrefundable, and project start within 60 days of purchase.
     - **Founding Client Registration** (`#founding-client`, `#register-form`, `#founding-client-form`): Immediate registration form with contact fields, priority scoring model, and 3D human verification.
 
 ---

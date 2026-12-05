@@ -82,7 +82,15 @@ const GREAT_EIGHT_FALLBACK_ICONS: Record<GreatEightSlug, React.ReactNode> = {
   "avoid-death-from-doubt": <TrendingUp size={32} />,
 };
 
-const GREAT_EIGHT_PILL_STYLES = [styles.badgeNavy, styles.badgeBlue, styles.badgeTeal];
+const foundingCopyStyle: React.CSSProperties = {
+  color: "rgba(255, 255, 255, 0.9)",
+  fontSize: "1.05rem",
+  maxWidth: "720px",
+  lineHeight: "1.6",
+  marginBottom: "0.9rem",
+};
+
+const GREAT_EIGHT_PILL_STYLES =[styles.badgeNavy, styles.badgeBlue, styles.badgeTeal];
 
 function GreatEightCardIcon({ card }: { card: GreatEightCard }) {
   const [imageError, setImageError] = useState(false);
@@ -938,58 +946,35 @@ function HomeContent() {
                   lineHeight: "1.2",
                 }}
               >
-                Cubicon™ Founding Client Program
+                Become one of twelve Cubicon™ Founding Clients
               </h2>
-              <p
+              {[
+                "Before you can feel confident in what survey participants tell you, you want to feel confident about who took part. Cubicon uses short visual puzzles designed to be straightforward for people and difficult for automated systems.",
+                "BuyFacts® is inviting twelve U.S.-headquartered B2B organizations to try Cubicon on an upcoming survey or online activity. For a total of $100, you can evaluate it on your own project. Afterward, you’ll receive a one-page summary showing how many validation attempts were made, how many were completed successfully, and what BuyFacts recommends for future use.",
+                "The $100 fee is payable in advance and is nonrefundable. Your project must begin within 60 days of purchase.",
+              ].map((text) => (
+                <p key={text} style={foundingCopyStyle}>
+                  {text}
+                </p>
+              ))}
+              <h3
                 style={{
-                  color: "rgba(255, 255, 255, 0.9)",
-                  fontSize: "1.05rem",
-                  maxWidth: "720px",
-                  lineHeight: "1.6",
+                  color: "#ffffff",
+                  fontSize: "1.3rem",
+                  fontWeight: "700",
+                  margin: "1.5rem 0 0.75rem",
                 }}
               >
-                Experience the future of survey participant validation. BuyFacts
-                is inviting qualified B2B organizations to become founding users
-                of Cubicon&apos;s visual validation methods prior to pending
-                commercial launch.
-              </p>
-              <div
-                style={{
-                  display: "flex",
-                  gap: "1.5rem",
-                  marginTop: "1.5rem",
-                  flexWrap: "wrap",
-                  fontSize: "0.95rem",
-                  color: "rgba(255, 255, 255, 0.85)",
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                  }}
-                >
-                  <ShieldCheck
-                    size={18}
-                    style={{ color: "var(--interactive-orange)" }}
-                  />{" "}
-                  30% Wholesale Discount
-                </div>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                  }}
-                >
-                  <ShieldCheck
-                    size={18}
-                    style={{ color: "var(--interactive-orange)" }}
-                  />{" "}
-                  Try Cubicon in your own survey for a total of $100
-                </div>
-              </div>
+                Your Price for Future Cubicon Projects
+              </h3>
+              {[
+                "As a registered Founding Client, your starting rate for future Cubicon projects is $0.005 per touch (half a cent). Each attempt to complete a Cubicon puzzle counts as one touch, whether it succeeds or fails. If a participant tries twice, that counts as two touches.",
+                "Your per-touch rate may increase by no more than 10% over the previous year’s rate. This pricing benefit stays with you if you change employers and cannot be transferred to another person.",
+              ].map((text) => (
+                <p key={text} style={foundingCopyStyle}>
+                  {text}
+                </p>
+              ))}
             </div>
 
             <div style={{ flex: "0 0 auto" }}>
