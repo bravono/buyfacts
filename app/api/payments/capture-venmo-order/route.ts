@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { sendPaymentReceiptEmail, sendClientOnboardingEmail } from "@/lib/resend";
 import { generateClientId } from "@/lib/panel/client-id";
 import { prisma } from "@/lib/prisma";
+import { syncInvoiceToZohoBooks, syncLeadToZohoCrm } from "@/lib/zoho";
 
 export async function POST(request: Request) {
   try {
@@ -120,6 +121,10 @@ export async function POST(request: Request) {
 
     // Issue Client ID for founding client panel access
     let issuedClientId: string | null = null;
+    let zohoCustomerEmail = recipientEmail || "";
+    let zohoCustomerName = recipientName;
+    let zohoCustomerCompany = "";
+
     if (registrationId) {
       try {
         // Look up the registration to get name/email/company
@@ -128,6 +133,10 @@ export async function POST(request: Request) {
         });
 
         if (registration) {
+          zohoCustomerEmail = registration.email || zohoCustomerEmail;
+          zohoCustomerName = registration.name || zohoCustomerName;
+          zohoCustomerCompany = registration.company || "";
+
           // Generate a unique Client ID (retry up to 5 times on collision)
           let clientId = generateClientId();
           let attempts = 0;
@@ -171,6 +180,42 @@ export async function POST(request: Request) {
         console.error("[Panel] Failed to issue Client ID:", err);
         // Non-fatal: payment succeeded, Client ID issuance failure is logged
       }
+    }
+
+    if (zohoCustomerEmail) {
+      const paidDateIso = paidTimestamp.toISOString().slice(0, 10);
+      void syncInvoiceToZohoBooks({
+        customer: {
+          email: zohoCustomerEmail,
+          name: zohoCustomerName,
+          company: zohoCustomerCompany || undefined,
+        },
+        lineItems: [
+          {
+            name: "BuyFacts Founding Client Access",
+            description: `Registration ID: ${registrationId} | Transaction: ${captureTransactionId}`,
+            rate: 100.0,
+            quantity: 1,
+          },
+        ],
+        referenceNumber: captureTransactionId,
+        date: paidDateIso,
+        notes: "Paid via Venmo / PayPal checkout on BuyFacts.",
+        recordPayment: {
+          amount: 100.0,
+          paymentMode: "Venmo / PayPal",
+          referenceNumber: captureTransactionId,
+          date: paidDateIso,
+        },
+      });
+
+      void syncLeadToZohoCrm({
+        email: zohoCustomerEmail,
+        name: zohoCustomerName,
+        company: zohoCustomerCompany || undefined,
+        leadSource: "BuyFacts Founding Client Payment",
+        description: `Completed $100.00 payment (Transaction: ${captureTransactionId})`,
+      });
     }
 
     return NextResponse.json({
