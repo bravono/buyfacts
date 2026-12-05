@@ -190,7 +190,7 @@ export async function sendCubiconRegistrationEmails(data: CubiconRegistrationDat
                     <ul style="margin: 0; padding-left: 20px; color: #cbd5e1; font-size: 14px; line-height: 1.8;">
                       <li><strong>30% Permanent Wholesale Price:</strong> Permanent list price lock below commercial launch rates.</li>
                       <li><strong>Real-World Taste Test:</strong> Single-study validation evaluation on an upcoming survey project.</li>
-                      <li><strong>100% Refund Guarantee:</strong> Full fee refund if Cubicon does not detect at least 10% automated bot activity.</li>
+                      <li><strong>Taste Test:</strong> Try Cubicon in your own survey for a total of $100.</li>
                       <li><strong>Priority Roadmap Access:</strong> Early access to future BuyFacts innovations and method enhancements.</li>
                     </ul>
                   </div>

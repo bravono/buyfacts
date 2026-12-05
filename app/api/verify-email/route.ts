@@ -10,6 +10,7 @@ import {
   sendVerificationReminderEmail,
   sendCubiconRegistrationEmails,
 } from "@/lib/resend";
+import { syncLeadToZohoCrm } from "@/lib/zoho";
 
 export async function GET(request: Request) {
   try {
@@ -135,6 +136,19 @@ export async function GET(request: Request) {
           priorityScore: payload.priorityScore,
         });
 
+        // Sync verified founding client lead to Zoho CRM (non-blocking)
+        void syncLeadToZohoCrm({
+          email: record.email,
+          firstName: clientFirst || undefined,
+          lastName: clientLast || undefined,
+          name: fullName,
+          company: payload.company || "",
+          phone: payload.phone || "",
+          leadSource: "BuyFacts Founding Client",
+          interest: "Founding Client",
+          description: `Urgency: ${payload.urgency || "Medium"} | Priority Score: ${payload.priorityScore ?? 0}`,
+        });
+
         return renderResponse(
           request,
           true,
@@ -181,6 +195,16 @@ export async function GET(request: Request) {
         interest: payload.interest,
         message: payload.message || "",
         verifiedAt,
+      });
+
+      // Sync verified contact inquiry to Zoho CRM (non-blocking)
+      void syncLeadToZohoCrm({
+        email: record.email,
+        name: payload.name || "Inquirer",
+        company: payload.company || "",
+        leadSource: "BuyFacts Contact Form",
+        interest: payload.interest || "General Inquiry",
+        description: payload.message || "",
       });
     }
 
