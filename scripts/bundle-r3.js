@@ -4,22 +4,41 @@
  * ============================================================================
  *
  * PURPOSE:
- * Automates building and deploying the embedded Rule of Three (R3) application
- * from the `C:\Users\USER\R3` repository into BuyFacts at `public/rule-of-three-app/`.
+ * Builds the Rule of Three (R3) Vite app with base /rule-of-three-app/ and syncs
+ * its dist output into BuyFacts at `public/rule-of-three-app/`.
+ *
+ * SOURCE (first match wins):
+ *   1. $R3_SOURCE_DIR
+ *   2. ../Rule of Three (R3) concept/r3   (relative to the BuyFacts root)
+ *   3. ../R3
  *
  * HOW TO RUN:
  *   npm run embed-r3
+ *   R3_SOURCE_DIR="/path/to/r3" npm run embed-r3
  * ============================================================================
  */
 
-const { execSync } = require("child_process");
-const fs = require("fs");
-const path = require("path");
+import { execSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
 
-// Resolve paths
-const buyfactsDir = path.resolve(__dirname, "..");
-const r3Dir = path.resolve(buyfactsDir, "..", "R3");
+const BASE = "/rule-of-three-app/";
+// Files the bundle references that may not ship in dist; never deleted by the stale-file sweep.
+const PRESERVED_ASSETS = new Set(["Arrow Up.svg"]);
+
+const buyfactsDir = path.resolve(import.meta.dirname, "..");
+const candidates = [
+  process.env.R3_SOURCE_DIR,
+  path.resolve(buyfactsDir, "..", "Rule of Three (R3) concept", "r3"),
+  path.resolve(buyfactsDir, "..", "R3"),
+].filter(Boolean);
+const r3Dir = candidates.find((dir) => fs.existsSync(path.join(dir, "package.json")));
 const targetAppDir = path.join(buyfactsDir, "public", "rule-of-three-app");
+
+if (!r3Dir) {
+  console.error(`ERROR: R3 repository not found. Looked in:\n  ${candidates.join("\n  ")}`);
+  process.exit(1);
+}
 
 console.log("--------------------------------------------------");
 console.log("Starting Rule of Three (R3) Embedded App Bundler...");
@@ -27,60 +46,44 @@ console.log(`R3 Source:     ${r3Dir}`);
 console.log(`Target Output: ${targetAppDir}`);
 console.log("--------------------------------------------------");
 
-// Step 1: Ensure R3 directory exists
-if (!fs.existsSync(r3Dir)) {
-  console.error(`ERROR: R3 repository not found at ${r3Dir}`);
-  process.exit(1);
-}
-
 try {
-  // Step 2: Run Vite build with base /rule-of-three-app/
-  console.log("\n[1/3] Building Rule of Three production bundle...");
-  execSync("npm run build", { cwd: r3Dir, stdio: "inherit" });
+  console.log(`\n[1/4] Building Rule of Three production bundle (base ${BASE})...`);
+  execSync(`npx vite build --base=${BASE}`, { cwd: r3Dir, stdio: "inherit" });
 
-  // Step 3: Verify dist directory exists
   const distDir = path.join(r3Dir, "dist");
-  if (!fs.existsSync(distDir)) {
-    console.error(`ERROR: Build output dist directory not found at ${distDir}`);
-    process.exit(1);
+  const distIndex = path.join(distDir, "index.html");
+  if (!fs.existsSync(distIndex)) {
+    throw new Error(`Build output not found at ${distIndex}`);
+  }
+  if (!fs.readFileSync(distIndex, "utf-8").includes(`${BASE}assets/`)) {
+    throw new Error(`dist/index.html does not reference ${BASE}assets/; check the Vite base setting`);
   }
 
-  // Step 4: Ensure target directory exists and sync build output
-  console.log("\n[2/3] Syncing dist output to public/rule-of-three-app/...");
-  if (!fs.existsSync(targetAppDir)) {
-    fs.mkdirSync(targetAppDir, { recursive: true });
-  }
-
-  function copyDirectoryRecursive(src, dest) {
-    if (!fs.existsSync(dest)) {
-      fs.mkdirSync(dest, { recursive: true });
-    }
-    const entries = fs.readdirSync(src, { withFileTypes: true });
-    for (const entry of entries) {
-      const srcPath = path.join(src, entry.name);
-      const destPath = path.join(dest, entry.name);
-      if (entry.isDirectory()) {
-        copyDirectoryRecursive(srcPath, destPath);
-      } else {
-        fs.copyFileSync(srcPath, destPath);
+  console.log("\n[2/4] Removing stale files from public/rule-of-three-app/assets/...");
+  const targetAssets = path.join(targetAppDir, "assets");
+  const distAssets = new Set(fs.readdirSync(path.join(distDir, "assets")));
+  if (fs.existsSync(targetAssets)) {
+    for (const name of fs.readdirSync(targetAssets)) {
+      if (!distAssets.has(name) && !PRESERVED_ASSETS.has(name)) {
+        fs.rmSync(path.join(targetAssets, name), { recursive: true });
+        console.log(`  removed ${name}`);
       }
     }
   }
 
-  copyDirectoryRecursive(distDir, targetAppDir);
+  console.log("\n[3/4] Syncing dist output to public/rule-of-three-app/...");
+  fs.cpSync(distDir, targetAppDir, { recursive: true });
 
-  // Step 5: Verification
-  console.log("\n[3/3] Verifying embedded deployment...");
-  const targetIndex = path.join(targetAppDir, "index.html");
-  if (!fs.existsSync(targetIndex)) {
-    console.error("ERROR: index.html missing from public/rule-of-three-app/");
-    process.exit(1);
+  console.log("\n[4/4] Verifying embedded deployment...");
+  for (const name of PRESERVED_ASSETS) {
+    if (!fs.existsSync(path.join(targetAssets, name))) {
+      throw new Error(`Preserved asset missing: assets/${name}`);
+    }
   }
 
   console.log("--------------------------------------------------");
-  console.log("Rule of Three embedded bundle successfully synced to public/rule-of-three-app/");
-  console.log("Embedded route active at: /rule-of-three and /r3");
-  console.log("Direct static access at:  /rule-of-three-app/index.html");
+  console.log("Rule of Three embedded bundle synced to public/rule-of-three-app/");
+  console.log("Run: npx tsx --test tests/rule-of-three-embed-integration.test.ts");
   console.log("--------------------------------------------------");
 } catch (error) {
   console.error("FATAL: Rule of Three bundler encountered an error:", error.message);

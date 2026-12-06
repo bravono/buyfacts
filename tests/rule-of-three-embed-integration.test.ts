@@ -21,6 +21,36 @@ describe("Rule of Three (R3) Tool Embedding Integration Test Suite", () => {
     );
   });
 
+  it("should resolve every /assets/* and /fonts/* path referenced by the built bundle to a file on disk", () => {
+    const r3AppDir = path.join(BUYFACTS_ROOT, "public", "rule-of-three-app");
+    // Mirrors the case-fixing rewrites in next.config.ts.
+    const aliases: Record<string, string> = {
+      "assets/bottom_boomerang.svg": "assets/Bottom_Boomerang.svg",
+      "assets/left_boomerang.svg": "assets/Left_Boomerang.svg",
+    };
+    const refPattern =
+      /\/(?:rule-of-three-app\/)?((?:assets|fonts)\/[\w .%-]+?\.[A-Za-z0-9]{2,5})(?=["'`)?#\s\\]|$)/g;
+
+    const bundleFiles = [
+      ...fs.readdirSync(r3AppDir).filter((f) => f.endsWith(".html")),
+      ...fs
+        .readdirSync(path.join(r3AppDir, "assets"))
+        .filter((f) => /\.(js|css)$/.test(f))
+        .map((f) => `assets/${f}`),
+    ];
+    assert.ok(bundleFiles.some((f) => f.endsWith(".js")), "bundle must contain a JS entry");
+
+    const refs = new Set<string>();
+    for (const file of bundleFiles) {
+      const text = fs.readFileSync(path.join(r3AppDir, file), "utf-8");
+      for (const m of text.matchAll(refPattern)) refs.add(decodeURIComponent(m[1]));
+    }
+    assert.ok(refs.has("assets/Arrow Up.svg"), "bundle must reference assets/Arrow Up.svg");
+
+    const missing = [...refs].filter((rel) => !fs.existsSync(path.join(r3AppDir, aliases[rel] ?? rel)));
+    assert.deepEqual(missing, [], `referenced assets missing from public/rule-of-three-app: ${missing.join(", ")}`);
+  });
+
   it("should verify RuleOfThreeViewer component implements full embedded capabilities", () => {
     const componentPath = path.join(
       BUYFACTS_ROOT,
