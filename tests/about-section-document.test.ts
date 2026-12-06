@@ -119,8 +119,47 @@ test("About Section Document Integration Test Suite", async (t) => {
       "Must contain 'Time to act before a change becomes obvious to everyone else.'"
     );
     assert.ok(
-      normalizedPage.includes("at least 50 percent"),
-      "Must preserve the 'at least 50 percent' effort reduction metric"
+      normalizedPage.includes("up to 50 percent"),
+      "Must preserve the 'up to 50 percent' time reduction metric"
+    );
+    assert.ok(
+      normalizedPage.includes(
+        "Research Libs is designed to reduce the time marketers spend creating educational content from survey findings by up to 50 percent."
+      ),
+      "Must state the Research Libs 50 percent design goal"
+    );
+    assert.ok(
+      normalizedPage.includes(
+        "Basis for the design goal: BuyFacts Prospective Client Interviews, 2026."
+      ),
+      "Must state the basis for the design goal"
+    );
+    assert.ok(
+      normalizedPage.includes("Saving that time matters because"),
+      "Must use 'Saving that time matters because'"
+    );
+    assert.ok(
+      !normalizedPage.includes("That time savings matter"),
+      "Legacy phrasing 'That time savings matter' must be removed"
+    );
+  });
+
+  await t.test("3b. Research Libs Recall Claim Is Sourced, Not Exaggerated", () => {
+    assert.ok(
+      !normalizedPage.includes("twenty-fold"),
+      "The unsupported twenty-fold recall claim must be removed"
+    );
+    assert.ok(
+      normalizedPage.includes(
+        "Readers tend to remember stories better than explanatory text, according to a meta-analysis by Raymond Mar and colleagues covering more than 33,000 participants."
+      ),
+      "Must include the sourced story-recall statement"
+    );
+    assert.ok(
+      normalizedPage.includes(
+        "Research Libs gives marketers a way to tell the story behind their survey findings."
+      ),
+      "Must include the Research Libs story statement"
     );
   });
 

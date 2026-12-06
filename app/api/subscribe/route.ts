@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
+import { syncLeadToZohoCrm } from "@/lib/zoho";
 
 export async function POST(request: Request) {
   try {
@@ -84,6 +85,12 @@ export async function POST(request: Request) {
     console.log(
       `[Subscriber API] Successfully persisted subscriber: ${trimmedEmail} (ID: ${newSubscriber.id})`
     );
+
+    // Sync new newsletter subscriber to Zoho CRM (non-blocking)
+    void syncLeadToZohoCrm({
+      email: trimmedEmail,
+      leadSource: "BuyFacts Newsletter",
+    });
 
     return NextResponse.json(
       {

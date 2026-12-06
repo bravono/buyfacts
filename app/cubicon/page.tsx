@@ -1144,7 +1144,7 @@ export default function CubiconPage() {
                     <p>
                       Bots enter surveys to steal incentives, corrupt data,
                       waste time and reduce decision confidence. In less than a
-                      minute, see how Cubitron verifies that human respondents
+                      minute, see how Cubicon verifies that human respondents
                       will populate your surveys.
                     </p>
                   )}
@@ -1520,7 +1520,7 @@ export default function CubiconPage() {
               }}
             >
               BuyFacts is inviting qualified organizations to become the first
-              users of Cubriton&apos;s revolutionary validation method, designed
+              users of Cubicon&apos;s revolutionary validation method, designed
               to insure genuine human survey participation prior to pending
               commercial launch.
             </p>
@@ -1744,7 +1744,7 @@ export default function CubiconPage() {
           <div className={styles.sectionHeader}>
             <span className={styles.sectionTag}>QUALIFICATION CRITERIA</span>
             <h2 className={styles.sectionTitle}>
-              Foundation Client Requirements
+              Founding Client Requirements
             </h2>
             <p className={styles.sectionDesc}>
               We are accepting a limited cohort of founding clients based on the
@@ -1769,10 +1769,9 @@ export default function CubiconPage() {
                 $100 Trial Taste Test Investment
               </h3>
               <p className={styles.reqDesc}>
-                $100 investment to complete the trial test taste survey. The
-                $100 fee is fully refundable on request if Cubicon does not
-                uncover at 10% automated bots among the survey participants. In
-                tests to date, bot participation often exceeded 30%.
+                $100 investment to complete the trial taste test survey. Try
+                Cubicon in your own survey for a total of $100. In tests to
+                date, bot participation often exceeded 30%.
               </p>
             </div>
 
