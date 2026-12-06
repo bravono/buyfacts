@@ -1760,17 +1760,17 @@ function HomeContent() {
               <div className={styles.imageWrapper}>
                 <img
                   src="/rahel.png"
-                  alt="Rahel"
+                  alt="Habibur Rahman Rahel"
                   className={styles.memberImg}
                 />
               </div>
               <div className={styles.memberInfo}>
-                <h3 className={styles.memberName}>Rahel</h3>
+                <h3 className={styles.memberName}>Habibur Rahman Rahel</h3>
                 <span className={styles.memberRole}>
                   Lead Web Developer & Software Engineer
                 </span>
                 <p className={styles.memberBio}>
-                  Habibur R. Rahel is a full-stack web developer and software
+                  Habibur Rahman Rahel is a full-stack web developer and software
                   engineer with a focus on building scalable and efficient web
                   applications. He has experience in front-end and back-end
                   development, database management, and cloud services.
