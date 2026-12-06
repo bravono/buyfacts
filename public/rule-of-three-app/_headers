@@ -1,0 +1,5 @@
+# Long-lived caching for static assets (Netlify / Cloudflare Pages): Vite-hashed bundles, images and fonts.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

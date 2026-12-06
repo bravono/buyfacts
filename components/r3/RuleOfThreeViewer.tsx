@@ -18,6 +18,7 @@ interface RouteTab {
 }
 
 const ROUTE_TABS: RouteTab[] = [
+  { id: "start", label: "Start", subPath: "home" },
   { id: "welcome", label: "Welcome", subPath: "welcome" },
   { id: "active", label: "Active Survey", subPath: "activemode" },
   { id: "marketing", label: "Push Marketing", subPath: "push-marketing" },
@@ -26,7 +27,7 @@ const ROUTE_TABS: RouteTab[] = [
 ];
 
 export default function RuleOfThreeViewer() {
-  const [activeTab, setActiveTab] = useState<string>("welcome");
+  const [activeTab, setActiveTab] = useState<string>("start");
   const [iframeKey, setIframeKey] = useState<number>(0);
   const [isIframeLoaded, setIsIframeLoaded] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
@@ -49,6 +50,21 @@ export default function RuleOfThreeViewer() {
   const toggleFullscreen = useCallback(() => {
     setIsFullscreen((prev) => !prev);
   }, []);
+
+  // The SSR'd iframe can finish loading before hydration, so onLoad never fires; catch that case.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const win = iframeRef.current?.contentWindow;
+      try {
+        if (win && win.location.href !== "about:blank" && win.document.readyState === "complete") {
+          setIsIframeLoaded(true);
+        }
+      } catch {
+        // cross-origin access would throw; onLoad still covers that path
+      }
+    });
+    return () => cancelAnimationFrame(id);
+  }, [iframeKey, activeTab]);
 
   // Listen for Escape key to close fullscreen
   useEffect(() => {
