@@ -18,6 +18,7 @@ interface RouteTab {
 }
 
 const ROUTE_TABS: RouteTab[] = [
+  { id: "start", label: "Start", subPath: "home" },
   { id: "welcome", label: "Welcome", subPath: "welcome" },
   { id: "active", label: "Active Survey", subPath: "activemode" },
   { id: "marketing", label: "Push Marketing", subPath: "push-marketing" },
@@ -26,7 +27,7 @@ const ROUTE_TABS: RouteTab[] = [
 ];
 
 export default function RuleOfThreeViewer() {
-  const [activeTab, setActiveTab] = useState<string>("welcome");
+  const [activeTab, setActiveTab] = useState<string>("start");
   const [iframeKey, setIframeKey] = useState<number>(0);
   const [isIframeLoaded, setIsIframeLoaded] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
