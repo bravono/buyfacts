@@ -51,6 +51,21 @@ export default function RuleOfThreeViewer() {
     setIsFullscreen((prev) => !prev);
   }, []);
 
+  // The SSR'd iframe can finish loading before hydration, so onLoad never fires; catch that case.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const win = iframeRef.current?.contentWindow;
+      try {
+        if (win && win.location.href !== "about:blank" && win.document.readyState === "complete") {
+          setIsIframeLoaded(true);
+        }
+      } catch {
+        // cross-origin access would throw; onLoad still covers that path
+      }
+    });
+    return () => cancelAnimationFrame(id);
+  }, [iframeKey, activeTab]);
+
   // Listen for Escape key to close fullscreen
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
