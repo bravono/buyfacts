@@ -186,7 +186,7 @@ describe("Admin Database Dashboard API Suite", () => {
     assert.equal(readRes.status, 200);
     const readData = await readRes.json();
     assert.equal(readData.success, true);
-    const foundRecord = readData.records.find((r: any) => r.id === recordId);
+    const foundRecord = readData.records.find((r: { id: unknown }) => r.id === recordId);
     assert.ok(foundRecord, "Created record must be searchable");
     assert.equal(foundRecord.email, testEmail);
 
@@ -321,6 +321,7 @@ describe("Admin Database Dashboard API Suite", () => {
     assert.equal(shouldHideBorderFrame("/admin/"), true);
     assert.equal(shouldHideBorderFrame("/admin/cubicon-analytics"), true);
     assert.equal(shouldHideBorderFrame("/admin/database"), true);
+    assert.equal(shouldHideBorderFrame("/cubicon-preview"), true);
 
     // Public pages must keep borders visible
     assert.equal(shouldHideBorderFrame("/"), false);
