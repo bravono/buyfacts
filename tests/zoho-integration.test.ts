@@ -10,6 +10,7 @@ import {
   getZohoConfig,
   getZohoRedirectUri,
   isZohoConfigured,
+  runAfterResponse,
   splitPersonName,
   syncInvoiceToZohoBooks,
   syncLeadToZohoCrm,
@@ -457,5 +458,28 @@ test("Zoho OAuth Authorization Flow Helpers & Route Handlers", async (t) => {
       else process.env.ZOHO_CLIENT_ID = prevClientId;
       await prisma.user.delete({ where: { id: testUser.id } }).catch(() => {});
     }
+  });
+
+  await t.test("runAfterResponse executes task and captures errors outside Next request scope", async () => {
+    let executed = false;
+    let capturedErr: unknown = null;
+
+    runAfterResponse(async () => {
+      executed = true;
+    });
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(executed, true);
+
+    runAfterResponse(
+      async () => {
+        throw new Error("boom");
+      },
+      (err) => {
+        capturedErr = err;
+      }
+    );
+    await new Promise((r) => setTimeout(r, 10));
+    assert.ok(capturedErr instanceof Error);
+    assert.equal((capturedErr as Error).message, "boom");
   });
 });
