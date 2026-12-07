@@ -289,6 +289,94 @@ model FoundingClient {
   createdAt              DateTime         @default(now())
   updatedAt              DateTime         @default(now()) @updatedAt
   sessions               CubiconSession[] @relation("FoundingClientSessions")
+  payments               Payment[]
+}
+
+// 9. Payment Infrastructure Tables (Venmo / PayPal)
+model Payment {
+  id               String          @id @default(uuid())
+  registrationId   String?
+  foundingClientId String?
+  foundingClient   FoundingClient? @relation(fields: [foundingClientId], references: [id], onDelete: SetNull)
+  provider         String          @default("venmo")   // "venmo" | "paypal"
+  environment      String          @default("sandbox") // "sandbox" | "live"
+  orderId          String          @unique
+  transactionId    String?         @unique
+  amount           Float           @default(100.00)
+  currency         String          @default("USD")
+  status           String          @default("created") // "created" | "pending" | "approved" | "completed" | "failed" | "cancelled" | "refunded"
+  payerEmail       String?
+  payerName        String?
+  payerAccountId   String?
+  description      String?
+  failureReason    String?
+  approvedAt       DateTime?
+  capturedAt       DateTime?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @default(now()) @updatedAt
+  events           PaymentEvent[]
+  refunds          PaymentRefund[]
+
+  @@index([registrationId])
+  @@index([foundingClientId])
+  @@index([status])
+  @@index([payerEmail])
+  @@index([createdAt])
+}
+
+model PaymentEvent {
+  id        String   @id @default(uuid())
+  paymentId String?
+  payment   Payment? @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  orderId   String?
+  eventType String   // e.g. "order.created", "order.captured", "order.capture_failed", "webhook.received"
+  status    String   @default("success") // "success" | "failure" | "pending"
+  provider  String   @default("venmo")
+  message   String?
+  payload   String?  // JSON string with safe provider metadata
+  createdAt DateTime @default(now())
+
+  @@index([paymentId])
+  @@index([orderId])
+  @@index([eventType])
+  @@index([createdAt])
+}
+
+model PaymentRefund {
+  id          String    @id @default(uuid())
+  paymentId   String
+  payment     Payment   @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  refundId    String?   @unique
+  amount      Float
+  currency    String    @default("USD")
+  reason      String?
+  status      String    @default("pending") // "pending" | "completed" | "failed"
+  initiatedBy String?
+  processedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @default(now()) @updatedAt
+
+  @@index([paymentId])
+  @@index([status])
+}
+
+model PaymentWebhookEvent {
+  id              String    @id @default(uuid())
+  provider        String    @default("paypal")
+  externalEventId String    @unique
+  eventType       String
+  orderId         String?
+  transactionId   String?
+  status          String    @default("received") // "received" | "processed" | "ignored" | "failed"
+  payload         String    // Raw JSON webhook payload
+  errorMessage    String?
+  processedAt     DateTime?
+  createdAt       DateTime  @default(now())
+
+  @@index([eventType])
+  @@index([orderId])
+  @@index([status])
+  @@index([createdAt])
 }
 
 model CubiconShare {

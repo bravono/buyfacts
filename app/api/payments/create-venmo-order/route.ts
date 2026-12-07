@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { registrationId, amount = 100.00 } = body;
+    const { registrationId, amount = 100.00, payerEmail, payerName } = body;
 
     if (!registrationId) {
       return NextResponse.json(
@@ -14,13 +15,15 @@ export async function POST(request: Request) {
 
     const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
     const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
-    const mode = process.env.PAYPAL_MODE || "sandbox";
+    const mode = process.env.PAYPAL_MODE === "live" ? "live" : "sandbox";
 
-    const baseApi = mode === "live" 
-      ? "https://api-m.paypal.com" 
+    const baseApi = mode === "live"
+      ? "https://api-m.paypal.com"
       : "https://api-m.sandbox.paypal.com";
 
-    const chargeAmount = Number(amount) > 0 ? Number(amount).toFixed(2) : "100.00";
+    const chargeAmountNum = Number(amount) > 0 ? Number(Number(amount).toFixed(2)) : 100.00;
+    const chargeAmount = chargeAmountNum.toFixed(2);
+    const description = "BuyFacts Cubicon Founding Client Fee ($100 One-time)";
 
     let orderId: string;
     let approveUrl: string | null = null;
@@ -94,8 +97,42 @@ export async function POST(request: Request) {
       console.log(`[Venmo Order API] Created fallback order ID: ${orderId} for registration ${registrationId}`);
     }
 
+    const payment = await prisma.payment.create({
+      data: {
+        registrationId: String(registrationId),
+        provider: "venmo",
+        environment: mode,
+        orderId,
+        amount: chargeAmountNum,
+        currency: "USD",
+        status: "created",
+        payerEmail: payerEmail ? String(payerEmail).trim() : null,
+        payerName: payerName ? String(payerName).trim() : null,
+        description,
+      },
+    });
+
+    await prisma.paymentEvent.create({
+      data: {
+        paymentId: payment.id,
+        orderId,
+        eventType: "order.created",
+        status: "success",
+        provider: "venmo",
+        message: `Created ${mode} Venmo order for ${chargeAmount} USD`,
+        payload: JSON.stringify({
+          registrationId,
+          environment: mode,
+          amount: chargeAmount,
+          currency: "USD",
+          hasApproveUrl: Boolean(approveUrl),
+        }),
+      },
+    });
+
     return NextResponse.json({
       success: true,
+      paymentId: payment.id,
       orderId,
       approveUrl,
       amount: chargeAmount,

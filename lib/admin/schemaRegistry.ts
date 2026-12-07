@@ -28,7 +28,8 @@ export interface ModelMetadata {
     | "Communications & Leads"
     | "Content & Media"
     | "Cubicon 3D Platform"
-    | "Research Lib Platform";
+    | "Research Lib Platform"
+    | "Payments & Billing";
   description: string;
   idField: string;
   idType: "int" | "string";
@@ -502,6 +503,110 @@ export const ADMIN_MODEL_REGISTRY: Record<string, ModelMetadata> = {
       { name: "createdAt", label: "Completed At", type: "datetime", readOnly: true },
     ],
   },
+
+  // 6. Payments & Billing
+  payment: {
+    key: "payment",
+    displayName: "Payments",
+    category: "Payments & Billing",
+    description: "Venmo and PayPal payment orders, capture transactions, and founding client payment statuses.",
+    idField: "id",
+    idType: "string",
+    defaultSortField: "createdAt",
+    defaultSortOrder: "desc",
+    searchableFields: ["orderId", "transactionId", "registrationId", "payerEmail", "payerName", "status"],
+    fields: [
+      { name: "id", label: "ID", type: "string", readOnly: true },
+      { name: "orderId", label: "Order ID", type: "string", required: true, unique: true },
+      { name: "transactionId", label: "Transaction ID", type: "string", unique: true },
+      { name: "registrationId", label: "Registration ID", type: "string" },
+      { name: "foundingClientId", label: "Founding Client Record ID", type: "string" },
+      { name: "provider", label: "Provider", type: "string", defaultValue: "venmo", options: ["venmo", "paypal"] },
+      { name: "environment", label: "Environment", type: "string", defaultValue: "sandbox", options: ["sandbox", "live"] },
+      { name: "amount", label: "Amount", type: "float", defaultValue: 100.0 },
+      { name: "currency", label: "Currency", type: "string", defaultValue: "USD" },
+      { name: "status", label: "Status", type: "string", defaultValue: "created", options: ["created", "pending", "approved", "completed", "failed", "cancelled", "refunded"] },
+      { name: "payerEmail", label: "Payer Email", type: "string" },
+      { name: "payerName", label: "Payer Name", type: "string" },
+      { name: "payerAccountId", label: "Payer Account ID", type: "string" },
+      { name: "description", label: "Description", type: "string" },
+      { name: "failureReason", label: "Failure Reason", type: "string" },
+      { name: "approvedAt", label: "Approved At", type: "datetime" },
+      { name: "capturedAt", label: "Captured At", type: "datetime" },
+      { name: "createdAt", label: "Created At", type: "datetime", readOnly: true },
+      { name: "updatedAt", label: "Updated At", type: "datetime", readOnly: true },
+    ],
+  },
+  paymentEvent: {
+    key: "paymentEvent",
+    displayName: "Payment Events",
+    category: "Payments & Billing",
+    description: "Append-only lifecycle audit trail for payment order creation, capture, and failure events.",
+    idField: "id",
+    idType: "string",
+    defaultSortField: "createdAt",
+    defaultSortOrder: "desc",
+    searchableFields: ["paymentId", "orderId", "eventType", "status", "message"],
+    fields: [
+      { name: "id", label: "ID", type: "string", readOnly: true },
+      { name: "paymentId", label: "Payment ID", type: "string" },
+      { name: "orderId", label: "Order ID", type: "string" },
+      { name: "eventType", label: "Event Type", type: "string", required: true },
+      { name: "status", label: "Status", type: "string", defaultValue: "success", options: ["success", "failure", "pending"] },
+      { name: "provider", label: "Provider", type: "string", defaultValue: "venmo" },
+      { name: "message", label: "Message", type: "string" },
+      { name: "payload", label: "Payload (JSON)", type: "json" },
+      { name: "createdAt", label: "Created At", type: "datetime", readOnly: true },
+    ],
+  },
+  paymentRefund: {
+    key: "paymentRefund",
+    displayName: "Payment Refunds",
+    category: "Payments & Billing",
+    description: "Refund and adjustment records linked to captured payments.",
+    idField: "id",
+    idType: "string",
+    defaultSortField: "createdAt",
+    defaultSortOrder: "desc",
+    searchableFields: ["paymentId", "refundId", "status", "reason", "initiatedBy"],
+    fields: [
+      { name: "id", label: "ID", type: "string", readOnly: true },
+      { name: "paymentId", label: "Payment ID", type: "string", required: true },
+      { name: "refundId", label: "External Refund ID", type: "string", unique: true },
+      { name: "amount", label: "Amount", type: "float", required: true },
+      { name: "currency", label: "Currency", type: "string", defaultValue: "USD" },
+      { name: "reason", label: "Reason", type: "string" },
+      { name: "status", label: "Status", type: "string", defaultValue: "pending", options: ["pending", "completed", "failed"] },
+      { name: "initiatedBy", label: "Initiated By", type: "string" },
+      { name: "processedAt", label: "Processed At", type: "datetime" },
+      { name: "createdAt", label: "Created At", type: "datetime", readOnly: true },
+      { name: "updatedAt", label: "Updated At", type: "datetime", readOnly: true },
+    ],
+  },
+  paymentWebhookEvent: {
+    key: "paymentWebhookEvent",
+    displayName: "Payment Webhook Events",
+    category: "Payments & Billing",
+    description: "Idempotent log of incoming PayPal and Venmo webhook notifications.",
+    idField: "id",
+    idType: "string",
+    defaultSortField: "createdAt",
+    defaultSortOrder: "desc",
+    searchableFields: ["externalEventId", "eventType", "orderId", "transactionId", "status"],
+    fields: [
+      { name: "id", label: "ID", type: "string", readOnly: true },
+      { name: "provider", label: "Provider", type: "string", defaultValue: "paypal" },
+      { name: "externalEventId", label: "External Event ID", type: "string", required: true, unique: true },
+      { name: "eventType", label: "Event Type", type: "string", required: true },
+      { name: "orderId", label: "Order ID", type: "string" },
+      { name: "transactionId", label: "Transaction ID", type: "string" },
+      { name: "status", label: "Status", type: "string", defaultValue: "received", options: ["received", "processed", "ignored", "failed"] },
+      { name: "payload", label: "Payload (JSON)", type: "json", required: true },
+      { name: "errorMessage", label: "Error Message", type: "string" },
+      { name: "processedAt", label: "Processed At", type: "datetime" },
+      { name: "createdAt", label: "Created At", type: "datetime", readOnly: true },
+    ],
+  },
 };
 
 export const ADMIN_CATEGORIES = [
@@ -510,6 +615,7 @@ export const ADMIN_CATEGORIES = [
   "Content & Media",
   "Cubicon 3D Platform",
   "Research Lib Platform",
+  "Payments & Billing",
 ] as const;
 
 export type AdminCategoryName = (typeof ADMIN_CATEGORIES)[number];

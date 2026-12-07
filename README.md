@@ -1454,3 +1454,25 @@ Rate limits are shared by every instance through PostgreSQL, so running behind a
 - **Housekeeping.** Expired windows are pruned at most once an hour, by whichever instance gets there first (`security.throttle.pruned`).
 - **Calling it.** Route handlers use `await checkRateLimitAsync(ip, "contact")`. `checkRateLimit` remains as the synchronous single-process limiter for tests and non-async callers.
 - **Tests.** `tests/distributed-throttling.test.ts` simulates two instances sharing a fake store, fires 20 concurrent requests at a limit of 5 (exactly 5 pass), covers the outage path, and exercises the real PostgreSQL store (skipped when no database is reachable).
+
+---
+
+## 12. Payment Infrastructure & Database Tables
+
+BuyFacts processes Founding Client ($100.00 USD one-time) payments via **PayPal / Venmo Hosted Checkout** with zero raw card credential storage.
+
+### 12.1 Database Models (`prisma/schema.prisma`)
+- **`Payment`**: Core order and capture ledger (`id`, `registrationId`, `foundingClientId`, `provider`, `environment`, `orderId`, `transactionId`, `amount`, `currency`, `status`, `payerEmail`, `payerName`, `payerAccountId`, `description`, `failureReason`, `approvedAt`, `capturedAt`, `createdAt`, `updatedAt`).
+- **`PaymentEvent`**: Append-only lifecycle audit trail (`id`, `paymentId`, `orderId`, `eventType`, `status`, `provider`, `message`, `payload`, `createdAt`) tracking `order.created`, `order.captured`, `order.capture_failed`, and webhook transitions.
+- **`PaymentRefund`**: Refund and adjustment ledger (`id`, `paymentId`, `refundId`, `amount`, `currency`, `reason`, `status`, `initiatedBy`, `processedAt`, `createdAt`, `updatedAt`).
+- **`PaymentWebhookEvent`**: Idempotent log of incoming PayPal/Venmo webhooks (`id`, `provider`, `externalEventId`, `eventType`, `orderId`, `transactionId`, `status`, `payload`, `errorMessage`, `processedAt`, `createdAt`).
+
+All four tables are registered under the **Payments & Billing** category in `lib/admin/schemaRegistry.ts` for visibility in `/admin`.
+
+### 12.2 Payment API Endpoints
+- **`POST /api/payments/create-venmo-order`**: Creates a PayPal/Venmo checkout order (or sandbox fallback `MOCK_VENMO_ORDER_*`), persists a `Payment` row (`status: "created"`), and logs an `order.created` `PaymentEvent`.
+- **`POST /api/payments/capture-venmo-order`**: Captures an approved order, upserts the `Payment` record to `completed`, logs an `order.captured` `PaymentEvent`, issues/links the `FoundingClient` panel record, sends the receipt email via Resend, and syncs to Zoho Books/CRM.
+- **`POST /api/payments/webhook`**: Idempotent webhook receiver deduplicating on `externalEventId` in `PaymentWebhookEvent` and reconciling `PAYMENT.CAPTURE.COMPLETED`, `PAYMENT.CAPTURE.DENIED`, `PAYMENT.CAPTURE.DECLINED`, and `PAYMENT.CAPTURE.REFUNDED` events.
+
+### 12.3 Tests
+- `tests/payment-tables.test.ts` and `tests/cubicon-panel-issuance.test.ts` cover order creation, capture persistence, FoundingClient linkage, webhook idempotency, refund recording, and admin registry coverage.
