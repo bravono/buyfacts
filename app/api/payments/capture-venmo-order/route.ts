@@ -27,7 +27,20 @@ export async function POST(request: Request) {
     let captureTransactionId = orderId;
     let paymentSuccess = true;
 
-    if (clientId && clientSecret && !clientId.startsWith("sb_your_") && !orderId.startsWith("MOCK_VENMO_")) {
+    // Simulated captures only in local dev with explicit opt-in; Vercel staging/preview run as production.
+    const mockAllowed =
+      process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_VENMO_MOCK_MODE === "true";
+    const paypalConfigured = Boolean(clientId && clientSecret && !clientId.startsWith("sb_your_"));
+    const isMockOrder = String(orderId).startsWith("MOCK_VENMO_");
+
+    if (isMockOrder && !mockAllowed) {
+      return NextResponse.json({ error: "Mock payment orders are not accepted." }, { status: 403 });
+    }
+    if (!paypalConfigured && !mockAllowed) {
+      return NextResponse.json({ error: "Payment provider is not configured." }, { status: 503 });
+    }
+
+    if (paypalConfigured && !isMockOrder) {
       const authHeader = Buffer.from(`${clientId}:${clientSecret}`).toString("base64");
       const tokenResponse = await fetch(`${baseApi}/v1/oauth2/token`, {
         method: "POST",

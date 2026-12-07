@@ -5,7 +5,7 @@ import { POST as completePOST } from "../app/api/cubicon-panel/complete/route";
 import { prisma } from "../lib/prisma";
 import { verifyPanelResult } from "../lib/panel/hmac";
 
-test("Qubicorn Panel - Validation & Completion API Integration Suite", async (t) => {
+test("Cubicon Panel - Validation & Completion API Integration Suite", async (t) => {
   const createdClientIds: string[] = [];
   const createdSessionIds: string[] = [];
   const testClientId = "BF-TEST0001";
