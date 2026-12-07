@@ -68,7 +68,7 @@ const TRIAD_VIDEO_CDN =
 // Toggle Coming Soon mode.
 // Set to false (and set COMING_SOON=false in middleware.ts) to show the full site.
 // ─────────────────────────────────────────────────────────────────────────────
-const COMING_SOON = false;
+const COMING_SOON = true;
 
 // Fallback icon per card when its CDN icon fails to load.
 const GREAT_EIGHT_FALLBACK_ICONS: Record<GreatEightSlug, React.ReactNode> = {
