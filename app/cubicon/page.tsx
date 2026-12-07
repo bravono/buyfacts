@@ -172,7 +172,7 @@ const SLIDE_FALLBACK_IMAGES: Record<number, string> = {
 };
 
 const CUBICON_VIDEO_CDN_URL =
-  "https://s3.buyfacts.com/buyfacts-public-assets/cubicon/1788942125069-um5o95-Cubicon_self_running.mp4";
+  "https://s3.buyfacts.com/buyfacts-public-assets/cubicon/1796643525298-hx25fh-Cubicon_self_running.mp4";
 
 export default function CubiconPage() {
   const router = useRouter();
