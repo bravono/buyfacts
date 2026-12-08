@@ -87,7 +87,7 @@ export async function GET(request: Request) {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
-      path: "/api/auth/zoho/callback",
+      path: "/",
       maxAge: 0,
     });
 
