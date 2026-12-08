@@ -2,7 +2,7 @@ import React from "react";
 import { SubAppContainer } from "@/components/common/SubAppContainer";
 
 export const metadata = {
-  title: "BuyFacts Research Libs",
+  title: "BuyFacts Research Lib",
   description: "Interactive storytelling, guided tours, and survey participation app.",
 };
 
@@ -25,7 +25,7 @@ export default function NarrativePage() {
       <SubAppContainer
         appName="narrative"
         appUrl="/narrative-app/index.html"
-        title="Research Libs"
+        title="Research Lib"
         className="!rounded-none !min-h-0 !h-full !w-full !shadow-none !border-none"
         style={{
           width: "100%",

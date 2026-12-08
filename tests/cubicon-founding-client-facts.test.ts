@@ -36,7 +36,7 @@ test("Cubicon Founding Client Facts & Sections Verification Suite", async (t) =>
     assert.ok(
       normalizedContent.includes("BuyFacts is inviting qualified organizations to become the first users of") &&
          normalizedContent.includes("Cubicon") &&
-        normalizedContent.includes("revolutionary validation method, designed to ensure genuine human survey participation prior to pending commercial launch."),
+        normalizedContent.includes("revolutionary validation method, designed to insure genuine human survey participation prior to pending commercial launch."),
       "Must include exact body copy for founding client invitation"
     );
 
@@ -86,7 +86,7 @@ test("Cubicon Founding Client Facts & Sections Verification Suite", async (t) =>
     // Visual validation methods card copy
     assert.ok(
       normalizedContent.includes(
-        "Cubicon improves human survey participation through visual validation methods that automated bots are incapable evaluating."
+        "Cubicon improves human survey participation though visual validation methods that automated bots are incapable evaluating."
       ),
       "Must contain exact visual validation statement"
     );

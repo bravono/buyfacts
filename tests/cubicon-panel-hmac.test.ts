@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { signPanelResult, verifyPanelResult } from "../lib/panel/hmac";
 
-test("Cubicon Panel - HMAC Result Signing and Verification Suite", async (t) => {
+test("Qubicorn Panel - HMAC Result Signing and Verification Suite", async (t) => {
   const samplePayload = {
     respondentId: "12345678",
     result: "pass" as const,

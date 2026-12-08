@@ -77,7 +77,7 @@ const DEFAULT_TASKS = [
     taskIndex: 2,
     taskNumber: 3,
     heading: "Puzzle 3 of 3",
-    description: "Where does his next drink go? (click to choose)",
+    description: "Where does his next go? (click to choose)",
     screen: "Active_back",
     image: "https://s3.buyfacts.com/buyfacts-public-assets/cubicon/1788505110606-pcdywj-Puzzle3.webp",
     rotation: "left",

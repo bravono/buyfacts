@@ -51,7 +51,7 @@ test("Cubicon 1-Minute Video Preview and Interactive Player Suite", async (t) =>
     // State 3: 3D Object Verification / Puzzle 3
     assert.ok(
       (content.includes("3D Object Verification") || content.includes("Puzzle 3")) &&
-      content.includes("Where does his next drink go"),
+      content.includes("Where does his next go"),
       "Must include State 3 (3D Object Verification)"
     );
   });

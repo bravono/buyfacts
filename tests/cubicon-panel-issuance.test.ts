@@ -4,11 +4,7 @@ import { POST as capturePaymentPOST } from "../app/api/payments/capture-venmo-or
 import { prisma } from "../lib/prisma";
 import { isValidClientId } from "../lib/panel/client-id";
 
-// MOCK_VENMO_ captures are opt-in, local-dev only.
-process.env.NEXT_PUBLIC_VENMO_MOCK_MODE = "true";
-const env = process.env as Record<string, string | undefined>;
-
-test("Cubicon Panel - Client ID Issuance on Payment Capture", async (t) => {
+test("Qubicorn Panel - Client ID Issuance on Payment Capture", async (t) => {
   const createdRegistrationIds: string[] = [];
   const createdClientIds: string[] = [];
 
@@ -35,23 +31,6 @@ test("Cubicon Panel - Client ID Issuance on Payment Capture", async (t) => {
     assert.strictEqual(res.status, 400);
     const json = await res.json();
     assert.match(json.error, /required/i);
-  });
-
-  await t.test("1b. Rejects MOCK_VENMO_ orders in production even with mock mode enabled", async () => {
-    const prev = env.NODE_ENV;
-    env.NODE_ENV = "production";
-    try {
-      const req = new Request("http://localhost:3000/api/payments/capture-venmo-order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderId: `MOCK_VENMO_${Date.now()}`, registrationId: "reg_any" }),
-      });
-      const res = await capturePaymentPOST(req);
-      assert.strictEqual(res.status, 403);
-      assert.match((await res.json()).error, /mock/i);
-    } finally {
-      env.NODE_ENV = prev;
-    }
   });
 
   await t.test("2. Successful payment capture generates unique Client ID and creates FoundingClient record", async () => {

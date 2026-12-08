@@ -158,9 +158,9 @@ const SLIDES: SlideItem[] = [
     heading: "Puzzle 3 of 3",
     image:
       "https://s3.buyfacts.com/buyfacts-public-assets/cubicon/1788505111935-1nfl7g-Puzzle3_explainer.webp",
-    description: "Where does his next drink go?",
+    description: "Where does his next go?",
     details:
-      "Complete the final validation test. Locate the place where he puts the drink.",
+      "Complete the final validation test. Locate the place where she puts the drink.",
   },
 ];
 
@@ -1107,7 +1107,7 @@ export default function CubiconPage() {
                   className="btn btn-primary"
                   style={{ padding: "0.8rem 1.6rem", fontSize: "0.95rem" }}
                 >
-                  Try Cubicon Demo Mode
+                  Try Qubicorn Demo Mode
                 </button>
                 <Link
                   href="/"
@@ -1521,7 +1521,7 @@ export default function CubiconPage() {
             >
               BuyFacts is inviting qualified organizations to become the first
               users of Cubicon&apos;s revolutionary validation method, designed
-              to ensure genuine human survey participation prior to pending
+              to insure genuine human survey participation prior to pending
               commercial launch.
             </p>
             <div
@@ -1639,7 +1639,7 @@ export default function CubiconPage() {
               </div>
               <h3 className={styles.cardTitle}>Visual Validation Methods</h3>
               <p className={styles.cardText}>
-                Cubicon improves human survey participation through visual
+                Cubicon improves human survey participation though visual
                 validation methods that automated bots are incapable evaluating.
               </p>
             </div>
