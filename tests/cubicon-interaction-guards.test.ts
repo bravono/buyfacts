@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { noCubiconRepo } from "./test-env";
 
 const BUYFACTS_ROOT = path.resolve(__dirname, "..");
 const CUBICON_ROOT = path.resolve(BUYFACTS_ROOT, "..", "cubicon");
@@ -199,7 +200,7 @@ test("Cubicon 3D Interaction Guards & Fullscreen Robustness Suite", async (t) =>
     }
   });
 
-  await t.test("8. Task Card Readability & Collision Avoidance (Section 7.3)", () => {
+  await t.test("8. Task Card Readability & Collision Avoidance (Section 7.3)", { skip: noCubiconRepo }, () => {
     const cardCssPath = path.join(CUBICON_ROOT, "src", "styles", "card.css");
     assert.ok(fs.existsSync(cardCssPath), "cubicon/src/styles/card.css must exist");
     const content = fs.readFileSync(cardCssPath, "utf-8");
@@ -215,7 +216,7 @@ test("Cubicon 3D Interaction Guards & Fullscreen Robustness Suite", async (t) =>
     );
   });
 
-  await t.test("9. Minimum Touch Target Sizing (Section 14 >= 44x44px)", () => {
+  await t.test("9. Minimum Touch Target Sizing (Section 14 >= 44x44px)", { skip: noCubiconRepo }, () => {
     const cubiconJsxPath = path.join(CUBICON_ROOT, "src", "Cubicon.jsx");
     assert.ok(fs.existsSync(cubiconJsxPath), "Cubicon.jsx must exist");
     const content = fs.readFileSync(cubiconJsxPath, "utf-8");
@@ -233,7 +234,7 @@ test("Cubicon 3D Interaction Guards & Fullscreen Robustness Suite", async (t) =>
     );
   });
 
-  await t.test("10. Terminology Compliance: 'participant' in Cubicon Introductory Card", () => {
+  await t.test("10. Terminology Compliance: 'participant' in Cubicon Introductory Card", { skip: noCubiconRepo }, () => {
     const cubiconJsxPath = path.join(CUBICON_ROOT, "src", "Cubicon.jsx");
     const content = fs.readFileSync(cubiconJsxPath, "utf-8");
 

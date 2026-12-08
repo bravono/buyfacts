@@ -3,12 +3,14 @@ import assert from "node:assert/strict";
 import { POST as capturePaymentPOST } from "../app/api/payments/capture-venmo-order/route";
 import { prisma } from "../lib/prisma";
 import { isValidClientId } from "../lib/panel/client-id";
+import { dbUnavailable } from "./test-env";
 
 // MOCK_VENMO_ captures are opt-in, local-dev only.
 process.env.NEXT_PUBLIC_VENMO_MOCK_MODE = "true";
 const env = process.env as Record<string, string | undefined>;
 
 test("Cubicon Panel - Client ID Issuance on Payment Capture", async (t) => {
+  const noDb = await dbUnavailable();
   const createdRegistrationIds: string[] = [];
   const createdClientIds: string[] = [];
 
@@ -54,7 +56,7 @@ test("Cubicon Panel - Client ID Issuance on Payment Capture", async (t) => {
     }
   });
 
-  await t.test("2. Successful payment capture generates unique Client ID and creates FoundingClient record", async () => {
+  await t.test("2. Successful payment capture generates unique Client ID and creates FoundingClient record", { skip: noDb }, async () => {
     const regId = `reg_test_${Date.now()}`;
     createdRegistrationIds.push(regId);
 

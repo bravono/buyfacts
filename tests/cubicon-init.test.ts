@@ -2,8 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { POST } from "../app/api/cubicon-data/route";
 import { prisma } from "../lib/prisma";
+import { dbUnavailable } from "./test-env";
 
 test("Cubicon Data Route Initialization Test Suite", async (t) => {
+  const noDb = await dbUnavailable();
+  if (noDb) return t.skip(noDb);
   const createdSessionIds: string[] = [];
 
   t.after(async () => {

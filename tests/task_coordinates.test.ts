@@ -7,8 +7,10 @@ import {
   normalizePuzzleType,
   evaluateTaskAttempt
 } from "../app/api/cubicon-data/route";
+import { dbUnavailable } from "./test-env";
 
 test("BuyFacts Cubicon Task Coordinates and Drag Features Test Suite", async (t) => {
+  const noDb = await dbUnavailable();
   await t.test("1. Coordinate Parsing (parseCoordinate)", async () => {
     // Standard object
     const fromObj = parseCoordinate({ x: 0.15, y: 0.45, z: 1.0 });
@@ -178,7 +180,7 @@ test("BuyFacts Cubicon Task Coordinates and Drag Features Test Suite", async (t)
     assert.equal(evaluateTaskAttempt(dragTask, {}), "f");
   });
 
-  await t.test("6. CubiconTask Prisma Model Persistence", async () => {
+  await t.test("6. CubiconTask Prisma Model Persistence", { skip: noDb }, async () => {
     const { prisma } = await import("../lib/prisma");
     const testTask = await prisma.cubiconTask.create({
       data: {

@@ -6,8 +6,10 @@ import {
   POST,
 } from "../app/api/cubicon-data/route";
 import { prisma } from "../lib/prisma";
+import { dbUnavailable } from "./test-env";
 
 test("Cubicon Completion Messages and Pass Evaluation Test Suite", async (t) => {
+  const noDb = await dbUnavailable();
   await t.test("1. COMPLETION_MESSAGES Constant Structure and Exact Copy", () => {
     // Verify success copy
     assert.equal(
@@ -57,7 +59,7 @@ test("Cubicon Completion Messages and Pass Evaluation Test Suite", async (t) => 
     assert.equal(evaluateSequencePass(1, -1, 0.66), true);
   });
 
-  await t.test("3. API Integration: Successful sequence completion returns success messages", async () => {
+  await t.test("3. API Integration: Successful sequence completion returns success messages", { skip: noDb }, async () => {
     // Create an isolated sequence with 1 task
     const seqSlug = `test-seq-pass-${Date.now()}`;
     const seq = await prisma.cubiconSequence.create({
@@ -137,7 +139,7 @@ test("Cubicon Completion Messages and Pass Evaluation Test Suite", async (t) => 
     }
   });
 
-  await t.test("4. API Integration: Failed sequence completion returns rejection messages", async () => {
+  await t.test("4. API Integration: Failed sequence completion returns rejection messages", { skip: noDb }, async () => {
     // Create an isolated sequence with 1 task
     const seqSlug = `test-seq-fail-${Date.now()}`;
     const seq = await prisma.cubiconSequence.create({

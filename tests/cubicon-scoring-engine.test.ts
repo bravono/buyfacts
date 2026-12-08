@@ -5,8 +5,10 @@ import {
   sanitizePublicPayload,
   CUBICON_MESSAGES,
 } from "../lib/cubicon/scoring-engine";
+import { dbUnavailable } from "./test-env";
 
 test("Cubicon Scoring Engine - Section 7.4 Test Suite", async (t) => {
+  const noDb = await dbUnavailable();
   await t.test("1. Path 1: Three correct out of three passes immediately with fireworks", () => {
     const attempts = [
       { taskIndex: 0, result: "p" as const },
@@ -202,7 +204,7 @@ test("Cubicon Scoring Engine - Section 7.4 Test Suite", async (t) => {
     assert.equal("detailedLogic" in sanitized, false);
   });
 
-  await t.test("9. API Route Integration: Retry resets session back to task 1", async () => {
+  await t.test("9. API Route Integration: Retry resets session back to task 1", { skip: noDb }, async () => {
     const { POST } = await import("../app/api/cubicon-data/route");
     const { prisma } = await import("../lib/prisma");
 
@@ -246,7 +248,7 @@ test("Cubicon Scoring Engine - Section 7.4 Test Suite", async (t) => {
     }
   });
 
-  await t.test("10. API Route Integration: Terminal State Lockdown prevents altering completed results", async () => {
+  await t.test("10. API Route Integration: Terminal State Lockdown prevents altering completed results", { skip: noDb }, async () => {
     const { POST } = await import("../app/api/cubicon-data/route");
     const { prisma } = await import("../lib/prisma");
 
@@ -286,7 +288,7 @@ test("Cubicon Scoring Engine - Section 7.4 Test Suite", async (t) => {
     }
   });
 
-  await t.test("11. API Route Integration: Duplicate click protection handles already-evaluated tasks idempotently", async () => {
+  await t.test("11. API Route Integration: Duplicate click protection handles already-evaluated tasks idempotently", { skip: noDb }, async () => {
     const { POST } = await import("../app/api/cubicon-data/route");
     const { prisma } = await import("../lib/prisma");
 

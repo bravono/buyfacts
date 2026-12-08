@@ -7,10 +7,12 @@ import { GET as verifyGET } from "../app/api/verify-email/route";
 import { prisma } from "../lib/prisma";
 
 import { resetRateLimits } from "../lib/security/rate-limiter";
+import { dbUnavailable } from "./test-env";
 
 const BUYFACTS_ROOT = path.resolve(__dirname, "..");
 
 test("Cubicon Founding Client Registration Email Verification & Template Suite", async (t) => {
+  const noDb = await dbUnavailable();
   const createdTokens: string[] = [];
   const createdRegistrationIds: string[] = [];
   const createdSessionIds: string[] = [];
@@ -33,7 +35,7 @@ test("Cubicon Founding Client Registration Email Verification & Template Suite",
     }
   });
 
-  await t.test("1. Registration API route places submission on hold awaiting verification", async () => {
+  await t.test("1. Registration API route places submission on hold awaiting verification", { skip: noDb }, async () => {
     const testEmail = `founding_${Date.now()}@cyberdyne.com`;
     const req = new Request("http://localhost:3000/api/cubicon-registration", {
       method: "POST",
@@ -88,7 +90,7 @@ test("Cubicon Founding Client Registration Email Verification & Template Suite",
     );
   });
 
-  await t.test("2. Verification endpoint activates registration and creates record only after token confirmation", async () => {
+  await t.test("2. Verification endpoint activates registration and creates record only after token confirmation", { skip: noDb }, async () => {
     const testEmail = `verified_${Date.now()}@acmeresearch.org`;
     const token = `token-${Date.now()}-${Math.random().toString(36).slice(2)}`;
     const submissionId = `sub-${Date.now()}`;
@@ -237,7 +239,7 @@ test("Cubicon Founding Client Registration Email Verification & Template Suite",
     assert.match(data.error, /Human verification required/i);
   });
 
-  await t.test("6. POST /api/cubicon-registration rejects on invalid session or sequence mismatch", async () => {
+  await t.test("6. POST /api/cubicon-registration rejects on invalid session or sequence mismatch", { skip: noDb }, async () => {
     resetRateLimits();
     // 6a. Non-existent session
     const reqInvalid = new Request("http://localhost:3000/api/cubicon-registration", {
@@ -298,7 +300,7 @@ test("Cubicon Founding Client Registration Email Verification & Template Suite",
     }
   });
 
-  await t.test("7. POST /api/cubicon-registration rejects when pass threshold 60% is not met", async () => {
+  await t.test("7. POST /api/cubicon-registration rejects when pass threshold 60% is not met", { skip: noDb }, async () => {
     resetRateLimits();
     const contactSeq = await prisma.cubiconSequence.findUnique({ where: { slug: "contact_form" } });
     assert.ok(contactSeq, "contact_form sequence must exist");
@@ -338,7 +340,7 @@ test("Cubicon Founding Client Registration Email Verification & Template Suite",
     assert.match(data.error, /Human verification was not passed/i);
   });
 
-  await t.test("8. POST /api/cubicon-registration succeeds with passed contact_form session and prevents replay", async () => {
+  await t.test("8. POST /api/cubicon-registration succeeds with passed contact_form session and prevents replay", { skip: noDb }, async () => {
     resetRateLimits();
     const contactSeq = await prisma.cubiconSequence.findUnique({ where: { slug: "contact_form" } });
     assert.ok(contactSeq, "contact_form sequence must exist");

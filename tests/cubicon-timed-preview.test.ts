@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { noCubiconRepo } from "./test-env";
 
 const BUYFACTS_ROOT = path.resolve(__dirname, "..");
 const CUBICON_ROOT = path.resolve(BUYFACTS_ROOT, "..", "cubicon");
@@ -125,7 +126,7 @@ test("Cubicon 1-Minute Video Preview and Interactive Player Suite", async (t) =>
     );
   });
 
-  await t.test("6. Standalone Cubicon Scope Parity (No Slideshow in Standalone)", () => {
+  await t.test("6. Standalone Cubicon Scope Parity (No Slideshow in Standalone)", { skip: noCubiconRepo }, () => {
     const cubiconPath = path.join(CUBICON_ROOT, "src", "Cubicon.jsx");
     const content = fs.readFileSync(cubiconPath, "utf-8");
 

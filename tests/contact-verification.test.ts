@@ -4,12 +4,14 @@ import { POST as contactPOST } from "../app/api/contact/route";
 import { GET as cubiconGET, POST as cubiconPOST, ensureSeedTasks, evaluateSequencePass } from "../app/api/cubicon-data/route";
 import { prisma } from "../lib/prisma";
 import { resetRateLimits } from "../lib/security/rate-limiter";
+import { dbUnavailable } from "./test-env";
 
 test("Contact Form Cubicon Verification Test Suite", async (t) => {
+  const noDb = await dbUnavailable();
   resetRateLimits();
-  await ensureSeedTasks();
+  if (!noDb) await ensureSeedTasks();
 
-  await t.test("1. contact_form sequence initialization and configuration", async () => {
+  await t.test("1. contact_form sequence initialization and configuration", { skip: noDb }, async () => {
     const contactSeq = await prisma.cubiconSequence.findUnique({
       where: { slug: "contact_form" },
       include: { tasks: { orderBy: { taskIndex: "asc" } } },
@@ -21,7 +23,7 @@ test("Contact Form Cubicon Verification Test Suite", async (t) => {
     assert.ok(contactSeq.tasks.length >= 3, "contact_form sequence should have at least 3 tasks");
   });
 
-  await t.test("2. Cubicon Data API retrieves contact_form sequence via query parameter", async () => {
+  await t.test("2. Cubicon Data API retrieves contact_form sequence via query parameter", { skip: noDb }, async () => {
     const req = new Request("http://localhost:3000/api/cubicon-data?sequence=contact_form", {
       method: "GET",
     });
@@ -36,7 +38,7 @@ test("Contact Form Cubicon Verification Test Suite", async (t) => {
     assert.ok(data.tasks.length >= 3);
   });
 
-  await t.test("3. POST /api/cubicon-data initializes session tied to contact_form sequence", async () => {
+  await t.test("3. POST /api/cubicon-data initializes session tied to contact_form sequence", { skip: noDb }, async () => {
     const req = new Request("http://localhost:3000/api/cubicon-data?sequence=contact_form", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -63,7 +65,7 @@ test("Contact Form Cubicon Verification Test Suite", async (t) => {
     await prisma.cubiconSession.delete({ where: { id: session.id } });
   });
 
-  await t.test("4. POST /api/contact rejects when verificationSessionId is missing or invalid", async () => {
+  await t.test("4. POST /api/contact rejects when verificationSessionId is missing or invalid", { skip: noDb }, async () => {
     const basePayload = {
       name: "Test User",
       email: "test@example.com",
@@ -106,7 +108,7 @@ test("Contact Form Cubicon Verification Test Suite", async (t) => {
     assert.match(dataC.error, /Invalid verification session/i);
   });
 
-  await t.test("5. POST /api/contact rejects session from wrong sequence", async () => {
+  await t.test("5. POST /api/contact rejects session from wrong sequence", { skip: noDb }, async () => {
     // Create session on 'default' sequence instead of 'contact_form'
     const defaultSeq = await prisma.cubiconSequence.findUnique({ where: { slug: "default" } });
     assert.ok(defaultSeq);
@@ -143,7 +145,7 @@ test("Contact Form Cubicon Verification Test Suite", async (t) => {
     }
   });
 
-  await t.test("6. POST /api/contact rejects when threshold 60% is not met", async () => {
+  await t.test("6. POST /api/contact rejects when threshold 60% is not met", { skip: noDb }, async () => {
     const contactSeq = await prisma.cubiconSequence.findUnique({ where: { slug: "contact_form" } });
     assert.ok(contactSeq);
 
@@ -180,7 +182,7 @@ test("Contact Form Cubicon Verification Test Suite", async (t) => {
     }
   });
 
-  await t.test("7. POST /api/contact succeeds with passed contact_form session and prevents replay", async () => {
+  await t.test("7. POST /api/contact succeeds with passed contact_form session and prevents replay", { skip: noDb }, async () => {
     resetRateLimits();
     const contactSeq = await prisma.cubiconSequence.findUnique({ where: { slug: "contact_form" } });
     assert.ok(contactSeq);
@@ -332,7 +334,7 @@ test("Contact Form Cubicon Verification Test Suite", async (t) => {
     assert.equal(s3.isDisabled, false);
   });
 
-  await t.test("11. Automatic submission workflow upon Cubicon puzzle pass", async () => {
+  await t.test("11. Automatic submission workflow upon Cubicon puzzle pass", { skip: noDb }, async () => {
     resetRateLimits();
     const contactSeq = await prisma.cubiconSequence.findUnique({ where: { slug: "contact_form" } });
     assert.ok(contactSeq);
