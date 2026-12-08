@@ -1491,7 +1491,7 @@ export default function CubiconPage() {
         <div className={styles.container}>
           <div
             className={styles.sectionHeader}
-            style={{ marginBottom: "0", minWidth: "90vw" }}
+            style={{ marginBottom: "0" }}
           >
             <span className={styles.sectionTag}>EXCLUSIVE INVITATION</span>
             <h2 className={styles.sectionTitle}>
