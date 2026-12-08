@@ -75,6 +75,10 @@ function PaymentFormContent() {
     }
   }, [tokenParam, statusParam]);
 
+  // Sandbox bypass is local-dev only; the capture API rejects MOCK_VENMO_ orders elsewhere.
+  const showSandboxBypass =
+    process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_VENMO_MOCK_MODE === "true";
+
   const handlePayWithVenmo = async (bypassApproval: boolean = false) => {
     if (!email) {
       setErrorMsg("Please provide your email address associated with your registration.");
@@ -272,7 +276,7 @@ function PaymentFormContent() {
               )}
             </button>
 
-            {status === "ERROR" && (
+            {status === "ERROR" && showSandboxBypass && (
               <button
                 type="button"
                 onClick={() => handlePayWithVenmo(true)}

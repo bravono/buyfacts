@@ -199,7 +199,7 @@ function HomeContent() {
         setActiveVideoModal({
           isOpen: true,
           videoUrl: RESEARCH_LIB_VIDEO_CDN,
-          title: "Faster Digital Asset Creation With ResearchLib",
+          title: "Faster Digital Asset Creation With Research Libs",
           tagline:
             "Research Libs turns survey participants into storytellers, supporting message recall and speeding content creation.",
           destinationHref: "/research-lib",

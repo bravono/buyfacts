@@ -6,7 +6,7 @@ import {
   isValidRespondentId,
 } from "../lib/panel/client-id";
 
-test("Qubicorn Panel - Client ID and Respondent ID Utilities", async (t) => {
+test("Cubicon Panel - Client ID and Respondent ID Utilities", async (t) => {
   await t.test("1. generateClientId generates format BF-XXXXXXXX with 8 uppercase alphanumeric chars", () => {
     const id = generateClientId();
     assert.match(id, /^BF-[A-Z0-9]{8}$/, `Expected BF-XXXXXXXX format, got: ${id}`);
