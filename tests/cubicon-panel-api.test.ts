@@ -4,8 +4,11 @@ import { GET as validateGET } from "../app/api/cubicon-panel/validate/route";
 import { POST as completePOST } from "../app/api/cubicon-panel/complete/route";
 import { prisma } from "../lib/prisma";
 import { verifyPanelResult } from "../lib/panel/hmac";
+import { dbUnavailable } from "./test-env";
 
 test("Cubicon Panel - Validation & Completion API Integration Suite", async (t) => {
+  const noDb = await dbUnavailable();
+  if (noDb) return t.skip(noDb);
   const createdClientIds: string[] = [];
   const createdSessionIds: string[] = [];
   const testClientId = "BF-TEST0001";

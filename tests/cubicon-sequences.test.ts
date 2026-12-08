@@ -3,8 +3,10 @@ import assert from "node:assert/strict";
 import { prisma } from "../lib/prisma";
 import { signJWT } from "../lib/auth/jwt";
 import { validateApiAuth } from "../lib/auth/middleware";
+import { dbUnavailable } from "./test-env";
 
 test("BuyFacts Cubicon Sequences Test Suite", async (t) => {
+  const noDb = await dbUnavailable();
   const adminPayload = {
     userId: "admin-seq-test-user",
     email: "admin-seq@buyfacts.com",
@@ -12,7 +14,7 @@ test("BuyFacts Cubicon Sequences Test Suite", async (t) => {
   };
   const validToken = await signJWT(adminPayload);
 
-  await t.test("1. CubiconSequence Prisma Model Persistence & Schema", async () => {
+  await t.test("1. CubiconSequence Prisma Model Persistence & Schema", { skip: noDb }, async () => {
     const uniqueSlug = `seq-test-${Date.now()}`;
     const seq = await prisma.cubiconSequence.create({
       data: {
@@ -59,7 +61,7 @@ test("BuyFacts Cubicon Sequences Test Suite", async (t) => {
     await prisma.cubiconSequence.delete({ where: { id: seq.id } });
   });
 
-  await t.test("2. Admin Auth Validation for Sequence Operations", async () => {
+  await t.test("2. Admin Auth Validation for Sequence Operations", { skip: noDb }, async () => {
     // Unauthenticated request (no header, no cookie)
     const reqNoAuth = new Request("http://localhost:3000/api/admin/sequences", {
       method: "GET",
@@ -79,7 +81,7 @@ test("BuyFacts Cubicon Sequences Test Suite", async (t) => {
     assert.equal(authResultWithAuth.user?.email, "admin-seq@buyfacts.com");
   });
 
-  await t.test("3. Sequence Activation Logic & Single Active Sequence", async () => {
+  await t.test("3. Sequence Activation Logic & Single Active Sequence", { skip: noDb }, async () => {
     const slug1 = `seq-act-1-${Date.now()}`;
     const slug2 = `seq-act-2-${Date.now()}`;
 
@@ -155,7 +157,7 @@ test("BuyFacts Cubicon Sequences Test Suite", async (t) => {
     assert.equal(mapRotationDirection("RIGHT"), "left");
   });
 
-  await t.test("6. CubiconSession Sequence Linkage", async () => {
+  await t.test("6. CubiconSession Sequence Linkage", { skip: noDb }, async () => {
     const testSlug = `seq-sess-${Date.now()}`;
     const seq = await prisma.cubiconSequence.create({
       data: { title: "Session Link Sequence", slug: testSlug, isActive: false },
