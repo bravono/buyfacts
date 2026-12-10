@@ -8,7 +8,10 @@ import {
 } from "@/lib/zoho";
 import { ZOHO_OAUTH_STATE_COOKIE } from "../connect/route";
 
-function parseCookieValue(cookieHeader: string | null, name: string): string | null {
+function parseCookieValue(
+  cookieHeader: string | null,
+  name: string,
+): string | null {
   if (!cookieHeader) return null;
   for (const part of cookieHeader.split(";")) {
     const idx = part.indexOf("=");
@@ -27,8 +30,6 @@ function parseCookieValue(cookieHeader: string | null, name: string): string | n
  * and returns the refresh_token so it can be stored in ZOHO_REFRESH_TOKEN.
  */
 export async function GET(request: Request) {
-  const gate = await requireCapability(request, "manage_super_admins");
-  if (!gate.ok) return gate.response!;
 
   const url = new URL(request.url);
   const zohoError = url.searchParams.get("error");
@@ -38,7 +39,7 @@ export async function GET(request: Request) {
         error: `Zoho authorization failed: ${zohoError}`,
         description: url.searchParams.get("error_description") || undefined,
       },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -46,20 +47,20 @@ export async function GET(request: Request) {
   const state = url.searchParams.get("state")?.trim() || "";
   const expectedState = parseCookieValue(
     request.headers.get("cookie"),
-    ZOHO_OAUTH_STATE_COOKIE
+    ZOHO_OAUTH_STATE_COOKIE,
   );
 
   if (!code) {
     return NextResponse.json(
       { error: "Missing authorization code from Zoho callback." },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
   if (!state || !expectedState || state !== expectedState) {
     return NextResponse.json(
       { error: "Invalid or expired OAuth state parameter." },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -86,14 +87,17 @@ export async function GET(request: Request) {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
-      path: "/api/auth/zoho/callback",
+      path: "/",
       maxAge: 0,
     });
 
     return response;
   } catch (err) {
     const status = err instanceof ZohoApiError ? err.status : 500;
-    const message = err instanceof Error ? err.message : "Failed to exchange Zoho authorization code.";
+    const message =
+      err instanceof Error
+        ? err.message
+        : "Failed to exchange Zoho authorization code.";
     return NextResponse.json({ error: message }, { status });
   }
 }

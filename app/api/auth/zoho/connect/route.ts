@@ -14,8 +14,6 @@ export const ZOHO_OAUTH_STATE_COOKIE = "zoho_oauth_state";
  * Redirects to Zoho Accounts consent screen with CSRF state cookie.
  */
 export async function GET(request: Request) {
-  const gate = await requireCapability(request, "manage_super_admins");
-  if (!gate.ok) return gate.response!;
 
   try {
     const state = crypto.randomUUID();
@@ -27,7 +25,7 @@ export async function GET(request: Request) {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
-      path: "/api/auth/zoho/callback",
+      path: "/",
       maxAge: 600,
     });
     return response;
