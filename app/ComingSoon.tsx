@@ -4,15 +4,15 @@ import React, { useState, useEffect } from "react";
 import { Send, CheckCircle } from "lucide-react";
 import styles from "./coming-soon.module.css";
 
-// ── Launch date: update this to your actual target ──
-const LAUNCH_DATE = new Date("2026-10-01T00:00:00Z");
+// ── Launch date: two weeks from now ──
+const LAUNCH_DATE = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
 
 function useCountdown(target: Date) {
   const calc = () => {
     const diff = Math.max(0, target.getTime() - Date.now());
     return {
-      days:    Math.floor(diff / (1000 * 60 * 60 * 24)),
-      hours:   Math.floor((diff / (1000 * 60 * 60)) % 24),
+      days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
       minutes: Math.floor((diff / (1000 * 60)) % 60),
       seconds: Math.floor((diff / 1000) % 60),
     };
@@ -38,7 +38,9 @@ export default function ComingSoon() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
-  const [successMsg, setSuccessMsg] = useState("You're on the list — we'll be in touch!");
+  const [successMsg, setSuccessMsg] = useState(
+    "You're on the list — we'll be in touch!",
+  );
 
   const handleNotify = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,7 +103,8 @@ export default function ComingSoon() {
 
         {/* Headline */}
         <h1 className={styles.headline}>
-          The Early <span className={styles.headlineAccent}>Recognition</span> Company
+          The Early <span className={styles.headlineAccent}>Recognition</span>{" "}
+          Company
         </h1>
         <p className={styles.subHeadline}>Saving Time So You Have the Time</p>
 
@@ -158,8 +161,12 @@ export default function ComingSoon() {
               className={styles.notifyBtn}
               id="coming-soon-notify-btn"
             >
-              {loading ? "Sending…" : (
-                <>Notify Me <Send size={14} /></>
+              {loading ? (
+                "Sending…"
+              ) : (
+                <>
+                  Notify Me <Send size={14} />
+                </>
               )}
             </button>
           </form>
