@@ -22,11 +22,11 @@ jobs:
 
             # Choose the correct directory and PM2 name based on the branch
             if [ "${{ github.ref }}" = "refs/heads/master" ]; then
-              PROJECT_DIR="/var/www/buyfacts"          # ← change if needed
+              PROJECT_DIR="/var/www/buyfacts-app"          # ← change if needed
               PM2_NAME="buyfacts"
               BRANCH="master"
             else
-              PROJECT_DIR="/var/www/buyfacts"          # ← change if needed
+              PROJECT_DIR="/var/www/buyfacts-app"          # ← change if needed
               PM2_NAME="buyfacts"
               BRANCH="staging"
             fi
