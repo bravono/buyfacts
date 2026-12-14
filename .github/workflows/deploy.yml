@@ -18,38 +18,26 @@ jobs:
           key: ${{ github.ref == 'refs/heads/master' && secrets.PROD_SSH_KEY || secrets.STAGING_SSH_KEY }}
           port: 22
           script: |
-            set -e
+            set -euo pipefail
 
-            # Choose the correct directory and PM2 name based on the branch
+            BASE_DIR="/var/www/buyfacts-app"
+
             if [ "${{ github.ref }}" = "refs/heads/master" ]; then
-              PROJECT_DIR="/var/www/buyfacts-app"          # ← change if needed
-              PM2_NAME="buyfacts"
+              TARGET_ENV="production"
               BRANCH="master"
             else
-              PROJECT_DIR="/var/www/buyfacts-app"          # ← change if needed
-              PM2_NAME="buyfacts"
+              TARGET_ENV="staging"
               BRANCH="staging"
             fi
 
-            echo "→ Deploying branch: $BRANCH"
-            echo "→ Project directory: $PROJECT_DIR"
+            echo "→ Triggering atomic deploy for '$TARGET_ENV' from branch '$BRANCH' in '$BASE_DIR'..."
 
-            cd $PROJECT_DIR
+            # Pull latest repo scripts into `current` so script fixes apply before building
+            git -C "$BASE_DIR/current" fetch origin "$BRANCH"
+            git -C "$BASE_DIR/current" checkout "$BRANCH"
+            git -C "$BASE_DIR/current" pull origin "$BRANCH"
+            sed -i 's/\r$//' "$BASE_DIR/current"/*.sh
+            chmod +x "$BASE_DIR/current"/*.sh
 
-            echo "→ Pulling latest code..."
-            git fetch origin $BRANCH
-            git reset --hard origin/$BRANCH
-
-            echo "→ Installing dependencies..."
-            npm ci
-
-            echo "→ Running Prisma migrations..."
-            npx prisma migrate deploy
-
-            echo "→ Building the application..."
-            npm run build
-
-            echo "→ Reloading PM2..."
-            pm2 reload $PM2_NAME --update-env || pm2 start npm --name "$PM2_NAME" -- start
-
-            echo "→ Deployment to $BRANCH completed successfully!"
+            # Run atomic release build, Prisma deploy/generate, symlink swap, and health/rollback check
+            "$BASE_DIR/current/deploy.sh" "$TARGET_ENV" "$BRANCH"
