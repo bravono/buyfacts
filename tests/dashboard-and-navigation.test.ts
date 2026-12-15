@@ -8,7 +8,7 @@ const BUYFACTS_ROOT = path.resolve(__dirname, "..");
 // Approved navigation specifications per Section 4 and 15
 const APPROVED_NAV_ITEMS = [
   { label: "HOME", href: "/" },
-  { label: "INNOVATIONS THAT SAVE TIME", href: "/products-services" },
+  { label: "PRODUCTS", href: "/products-services" },
   { label: "RESEARCH IMPERATIVES", href: "/research-imperatives" },
   { label: "CUBICON", href: "/cubicon" },
   { label: "ABOUT", href: "/#about" },
@@ -131,7 +131,7 @@ test("Dashboard and Navigation Alignment Test Suite", async (t) => {
     const labels = APPROVED_NAV_ITEMS.map((item) => item.label);
     assert.deepEqual(labels, [
       "HOME",
-      "INNOVATIONS THAT SAVE TIME",
+      "PRODUCTS",
       "RESEARCH IMPERATIVES",
       "CUBICON",
       "ABOUT",
