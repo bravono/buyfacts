@@ -1223,6 +1223,34 @@
   box-shadow: 0 16px 36px rgba(0, 80, 123, 0.12);
 }
 
+.videoPreviewList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.videoPreviewItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--interactive-blue);
+  background: transparent;
+  color: var(--interactive-blue);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.videoPreviewItem:hover,
+.videoPreviewItemActive {
+  background: var(--interactive-blue);
+  color: #ffffff;
+}
+
 .videoPlayer {
   width: 100%;
   height: 100%;
