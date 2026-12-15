@@ -29,9 +29,20 @@ ln -sfn "$TARGET" "$BASE/current"
 sudo pm2 startOrReload "$BASE/ecosystem.config.js" --update-env
 sudo pm2 save
 
-sleep 3
-if ! curl -fsS --max-time 5 http://127.0.0.1:3000 >/dev/null; then
-  echo "WARNING: Rollback switched symlink, but http://127.0.0.1:3000 failed health check!"
+# Wait up to 20s for Next.js to bind port 3000 after PM2 reload/restart
+HEALTHY=0
+for i in $(seq 1 20); do
+  if curl -fsS --max-time 3 http://127.0.0.1:3000 >/dev/null 2>&1; then
+    HEALTHY=1
+    break
+  fi
+  sleep 1
+done
+
+if [ "$HEALTHY" -ne 1 ]; then
+  echo "Health check failed on http://127.0.0.1:3000 after 20s during rollback to $TARGET!"
+  sudo pm2 startOrReload "$BASE/ecosystem.config.js" --update-env
+  sudo pm2 save
   exit 1
 fi
 
