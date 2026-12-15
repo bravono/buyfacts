@@ -5,7 +5,7 @@ import { Send, CheckCircle } from "lucide-react";
 import styles from "./coming-soon.module.css";
 
 // ── Launch date: two weeks from now ──
-const LAUNCH_DATE = new Date("2026-12-18T00:00:00Z");
+const LAUNCH_DATE = new Date("2026-12-19T00:00:00Z");
 
 function useCountdown(target: Date) {
   const calc = () => {
