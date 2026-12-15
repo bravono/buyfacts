@@ -58,6 +58,10 @@ const APART_VIDEO_2_FALLBACK =
 // Provide a CDN URL string to launch the video modal on button press; leave empty ("") to navigate directly to the pathway page.
 const CUBICON_VIDEO_CDN = "";
 
+// Cubicon self-running video shown below The Great Eight (same file as the /cubicon page).
+const CUBICON_FEATURE_VIDEO_CDN =
+  "https://s3.buyfacts.com/buyfacts-public-assets/cubicon/1796643525298-hx25fh-Cubicon_self_running.mp4";
+
 const RESEARCH_LIB_VIDEO_CDN =
   "https://s3.buyfacts.com/buyfacts-public-assets/uploads/1792572243537-m08z4w-BuyFacts_Research_Libs_Website_Preview_Cloned_Voice_Layout_Corrected_2026-10-16.mp4";
 
@@ -869,6 +873,22 @@ function HomeContent() {
                 />
               </div>
             ))}
+          </div>
+
+          {/* Cubicon video below The Great Eight */}
+          <div className={styles.cubiconFeature} id="great-eight-cubicon-video">
+            <h3 className={styles.cubiconFeatureTitle}>See Cubicon in Action</h3>
+            <div className={styles.cubiconFeatureVideo}>
+              <video
+                className={styles.videoPlayer}
+                style={{ objectFit: "contain" }}
+                controls
+                playsInline
+                preload="metadata"
+                src={CUBICON_FEATURE_VIDEO_CDN}
+                aria-label="Cubicon self-running overview video"
+              />
+            </div>
           </div>
         </div>
       </section>
