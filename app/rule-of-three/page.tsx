@@ -7,6 +7,10 @@ import { ArrowLeft, Layers, ShieldCheck, Target, BarChart2 } from "lucide-react"
 import styles from "./rule-of-three.module.css";
 import RuleOfThreeViewer from "@/components/r3/RuleOfThreeViewer";
 
+// Robert's three-minute Rule of Three intro video ("I'd like to take a few minutes...").
+// Paste its S3 link here once it's uploaded; the section stays hidden while this is empty.
+const R3_INTRO_VIDEO_URL: string = "";
+
 export const metadata: Metadata = {
   title: "Rule of Three - Strategy, Messaging & Survey Platform | BuyFacts",
   description:
@@ -42,6 +46,18 @@ export default function RuleOfThreePage() {
               sentiment into clear top-level recommendations.
             </p>
           </header>
+
+          {R3_INTRO_VIDEO_URL && (
+            <section className={styles.introVideoSection} id="r3-intro-video" aria-label="Rule of Three introduction video">
+              <video
+                className={styles.introVideo}
+                controls
+                playsInline
+                preload="metadata"
+                src={R3_INTRO_VIDEO_URL}
+              />
+            </section>
+          )}
 
           {/* Interactive Rule of Three Application Embed */}
           <section className={styles.interactiveSection}>
