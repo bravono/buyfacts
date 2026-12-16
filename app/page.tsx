@@ -64,6 +64,20 @@ const RESEARCH_LIB_VIDEO_CDN =
 const TRIAD_VIDEO_CDN =
   "https://s3.buyfacts.com/buyfacts-public-assets/uploads/1792570971365-1vco29-Market_Changes_in_Real_Time_Triad.mp4";
 
+// Video player below The Great Eight: the first entry plays by default and the
+// rest are listed beside it to preview. Add, remove or reorder entries here as
+// new videos are uploaded.
+const GREAT_EIGHT_VIDEOS: ReadonlyArray<{ id: string; title: string; src: string }> = [
+  {
+    id: "cubicon",
+    title: "Cubicon",
+    src: "https://s3.buyfacts.com/buyfacts-public-assets/cubicon/1796643525298-hx25fh-Cubicon_self_running.mp4",
+  },
+  { id: "research-libs", title: "Research Libs", src: RESEARCH_LIB_VIDEO_CDN },
+  { id: "triad", title: "TRIAD: Market Changes in Real Time", src: TRIAD_VIDEO_CDN },
+  { id: "early-recognition", title: "Turn Early Recognition into an Affinity Advantage", src: APART_VIDEO_1_CDN },
+];
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Toggle Coming Soon mode.
 // Set to false (and set COMING_SOON=false in middleware.ts) to show the full site.
@@ -132,6 +146,9 @@ function HomeContent() {
     string | null
   >(null);
   const [resendStatus, setResendStatus] = useState<string | null>(null);
+  const [featuredVideoId, setFeaturedVideoId] = useState(GREAT_EIGHT_VIDEOS[0].id);
+  const featuredVideo =
+    GREAT_EIGHT_VIDEOS.find((video) => video.id === featuredVideoId) ?? GREAT_EIGHT_VIDEOS[0];
   const [apartVideo1Src, setApartVideo1Src] = useState(APART_VIDEO_1_CDN);
   const [apartVideo2Src, setApartVideo2Src] = useState(APART_VIDEO_2_CDN);
 
@@ -869,6 +886,39 @@ function HomeContent() {
                 />
               </div>
             ))}
+          </div>
+
+          {/* Video player below The Great Eight, with other videos to preview */}
+          <div className={styles.cubiconFeature} id="great-eight-video-player">
+            <h3 className={styles.cubiconFeatureTitle}>{featuredVideo.title}</h3>
+            <div className={styles.cubiconFeatureVideo}>
+              <video
+                key={featuredVideo.id}
+                className={styles.videoPlayer}
+                style={{ objectFit: "contain" }}
+                controls
+                playsInline
+                preload="metadata"
+                src={featuredVideo.src}
+                aria-label={`${featuredVideo.title} video`}
+              />
+            </div>
+            <div className={styles.videoPreviewList} role="group" aria-label="More videos">
+              {GREAT_EIGHT_VIDEOS.map((video) => (
+                <button
+                  key={video.id}
+                  type="button"
+                  id={`great-eight-video-${video.id}`}
+                  className={`${styles.videoPreviewItem} ${
+                    video.id === featuredVideo.id ? styles.videoPreviewItemActive : ""
+                  }`}
+                  aria-pressed={video.id === featuredVideo.id}
+                  onClick={() => setFeaturedVideoId(video.id)}
+                >
+                  <Video size={14} /> {video.title}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
