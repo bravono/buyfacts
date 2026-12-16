@@ -190,6 +190,12 @@
   color: var(--primary-color);
 }
 
+.mobileSubLink {
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding-left: 1rem;
+}
+
 .mobileNavLinkActive {
   color: var(--interactive-blue);
   font-weight: 700;
@@ -261,7 +267,8 @@
   transition: var(--transition-smooth);
 }
 
-.dropdown:hover .dropdownChevron {
+.dropdown:hover .dropdownChevron,
+.dropdown:focus-within .dropdownChevron {
   transform: rotate(180deg);
 }
 
@@ -284,7 +291,8 @@
   z-index: 1000;
 }
 
-.dropdown:hover .dropdownMenu {
+.dropdown:hover .dropdownMenu,
+.dropdown:focus-within .dropdownMenu {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
