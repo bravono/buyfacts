@@ -340,3 +340,9 @@
     gap: 1.25rem;
   }
 }
+
+.shareRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
