@@ -8,6 +8,7 @@ import { KNOW_YOUR_MAJOR_DEMO, TRIAD_STUDIO_DEMO, type DemoLink } from "@/lib/de
 import TransportVideo from "@/components/media/TransportVideo";
 import styles from "./triad.module.css";
 import TriadInteractiveViewer from "@/components/triad/TriadInteractiveViewer";
+import ShareButton from "@/components/common/ShareButton";
 
 export const metadata: Metadata = {
   title: "TRIAD - Market Changes in Real Time | BuyFacts",
@@ -86,6 +87,13 @@ export default function TriadPage() {
               drivers behind them, it can help marketers recognize change earlier and
               make better-informed decisions.
             </p>
+            <div className={styles.shareRow}>
+              <ShareButton
+                id="triad-share-btn"
+                url="/triad"
+                title="TRIAD: Market Changes in Real Time | BuyFacts"
+              />
+            </div>
           </header>
 
           {/* Demonstrations: where "Explore TRIAD" lands (the overview video is below) */}
