@@ -217,10 +217,10 @@
   white-space: normal;
   text-align: left;
   flex: 1;
+  min-width: 0;
   text-wrap: balance;
-  text-wrap: pretty;
   word-break: normal;
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
   hyphens: none;
 }
 
@@ -323,7 +323,7 @@
 
 /* Show Card on Parent Hover or Focus Within */
 .tripletItem:hover .hoverCard,
-.tripletItem:focus-within .hoverCard {
+.tripletItem:has(:focus-visible) .hoverCard {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -332,13 +332,13 @@
 
 /* Left-column active state: no X-shift */
 .tripletItem[data-edge="start"]:hover .hoverCard,
-.tripletItem[data-edge="start"]:focus-within .hoverCard {
+.tripletItem[data-edge="start"]:has(:focus-visible) .hoverCard {
   transform: translateX(0) translateY(0);
 }
 
 /* Right-column active state: no X-shift */
 .tripletItem[data-edge="end"]:hover .hoverCard,
-.tripletItem[data-edge="end"]:focus-within .hoverCard {
+.tripletItem[data-edge="end"]:has(:focus-visible) .hoverCard {
   transform: translateX(0) translateY(0);
 }
 
@@ -527,6 +527,27 @@
   color: #6d28d9;
 }
 
+/* Theme: Teal (Rule of Three) */
+.hoverThemeTeal {
+  border-bottom-color: #0d9488;
+}
+.hoverThemeTeal .hoverPointer {
+  border-top-color: #0d9488;
+}
+.hoverThemeTeal .hoverCardTitle {
+  color: #0d9488;
+}
+.hoverThemeTeal .hoverCallout {
+  background-color: #f0fdfa;
+  border: 1px solid rgba(13, 148, 136, 0.14);
+}
+.hoverThemeTeal .hoverCalloutAction {
+  color: #0d9488;
+}
+.hoverThemeTeal .hoverCalloutAction:hover {
+  color: #0f766e;
+}
+
 /* Optional Caption Below the Button */
 .captionBox {
   margin-top: 0.85rem;
@@ -587,7 +608,7 @@
   }
 
   .tripletGrid[data-columns="4"] > .tripletItem:hover .hoverCard,
-  .tripletGrid[data-columns="4"] > .tripletItem:focus-within .hoverCard {
+  .tripletGrid[data-columns="4"] > .tripletItem:has(:focus-visible) .hoverCard {
     transform: translateX(0) translateY(0);
   }
 }
