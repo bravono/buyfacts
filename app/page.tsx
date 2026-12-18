@@ -297,6 +297,9 @@ function HomeContent() {
       external: RULE_OF_THREE_DEMO.external,
       theme: "teal",
       fallbackIcon: <Layers size={20} />,
+      // The Rule of Three triangle mark (the R3 app's Rule_Of_Three_Mobile_Logo.svg), not the generic layers icon.
+      iconUrl: "/rule-of-three-icon.svg",
+      iconAlt: "Rule of Three",
       hoverCard: {
         title: "Rule of Three",
         description:
@@ -609,8 +612,10 @@ function HomeContent() {
               More information isn&apos;t the answer. BuyFacts believes that
               focused, directional buyer research repeated over time can reveal
               emerging patterns in wants, needs, attitudes, and experiences,
-              helping marketers decide where to focus, what to do, and when to
-              act.
+              helping marketers decide where to focus,{" "}
+              {/* Kept together so "to act." never ends up alone on the last line
+                  (BeeBee's Feedback Five, slide 2). */}
+              <span className={styles.noWrap}>what to do, and when to act.</span>
             </p>
 
             {/* Reusable Vibrant Triplet Pill Cards with Navbar Collapse Coordination */}

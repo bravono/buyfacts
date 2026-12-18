@@ -25,7 +25,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(3.5rem, 6vh, 6rem) 0 clamp(1.25rem, 2.5vh, 3rem) 0;
+  /* Top padding always clears the fixed navbar (16px frame band + 80px bar = 96px),
+     so on short windows the eyebrow never slides under the menu (Feedback Five, slide 1). */
+  padding: clamp(7rem, 11vh, 8rem) 0 clamp(1.25rem, 2.5vh, 3rem) 0;
   overflow-x: clip;
   overflow-y: visible;
   background-color: var(--bg-color); /* Neutral canvas background */
@@ -73,6 +75,17 @@
   justify-content: space-between;
   flex: 1;
   min-height: 0;
+}
+
+/*
+ * While a pathway card is open, lift the hero above the fixed page frame
+ * (components/BorderFrame, z-index 50) so the frame's blue band and corner
+ * triangles never cover the card. The navbar (z-index 1000) stays on top.
+ * (BeeBee's Feedback Five, slide 3.)
+ */
+.heroContent:has([id^="triplet-item-"]:hover),
+.heroContent:has([id^="triplet-item-"]:focus-within) {
+  z-index: 60;
 }
 
 .heroCompanyEyebrow {
@@ -133,6 +146,10 @@
   color: #4b5563;
   max-width: 800px;
   margin: 0 auto clamp(0.75rem, 1.6vh, 1.5rem) auto;
+}
+
+.noWrap {
+  white-space: nowrap;
 }
 
 .heroPillarsGrid {

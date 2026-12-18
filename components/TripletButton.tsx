@@ -12,6 +12,48 @@ export type TripletButtonTheme = "orange" | "blue" | "purple" | "teal";
 import { preventOrphanWords } from "../lib/orphan-prevention";
 export { preventOrphanWords };
 
+/**
+ * Below this width the pathway cards become a swipeable carousel and each
+ * card's hover information is revealed by a collapsible instead of hover.
+ * Kept in sync with the mobile media queries in TripletButton.module.css.
+ */
+const MOBILE_CAROUSEL_QUERY = "(max-width: 680px)";
+
+/** Room kept clear at the top and bottom of the window: the page frame's 16px band plus a margin. */
+const HOVER_CARD_EDGE_SAFE = 24;
+/** Gap between pill and card, plus the caret. */
+const HOVER_CARD_GAP = 18;
+/** Card padding and borders around the scrolling body. */
+const HOVER_CARD_CHROME = 40;
+/** Never squeeze the card's body below this height; it scrolls instead. */
+const HOVER_CARD_MIN_BODY = 120;
+
+export type HoverCardFit = {
+  placement: "above" | "below";
+  /** Max height for the card body in px, or undefined when the whole card fits. */
+  bodyMaxHeight?: number;
+};
+
+/**
+ * Decide where a pathway card opens so all of it stays in the window
+ * (BeeBee's Feedback Five, slides 3 and 4): above the pill when it fits there,
+ * otherwise below it, otherwise on the roomier side with the body scrolling.
+ */
+export function fitHoverCard(
+  pillTop: number,
+  pillBottom: number,
+  viewportHeight: number,
+  cardHeight: number
+): HoverCardFit {
+  const above = pillTop - HOVER_CARD_EDGE_SAFE - HOVER_CARD_GAP;
+  const below = viewportHeight - pillBottom - HOVER_CARD_EDGE_SAFE - HOVER_CARD_GAP;
+  if (cardHeight <= above) return { placement: "above" };
+  if (cardHeight <= below) return { placement: "below" };
+  const placement = above >= below ? "above" : "below";
+  const room = Math.max(above, below) - HOVER_CARD_CHROME;
+  return { placement, bodyMaxHeight: Math.max(room, HOVER_CARD_MIN_BODY) };
+}
+
 export interface TripletHoverCardData {
   title: string;
   description: string;
@@ -70,6 +112,55 @@ export function TripletButton({
 }: TripletButtonProps) {
   const [imageError, setImageError] = useState(false);
   const [hoverImageError, setHoverImageError] = useState(false);
+  const itemRef = useRef<HTMLDivElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [cardFit, setCardFit] = useState<HoverCardFit>({ placement: "above" });
+
+  // Measure just before the card shows (hover or keyboard focus) and place it where it fits.
+  const placeHoverCard = useCallback(() => {
+    if (typeof window === "undefined") return;
+    const wrapper = itemRef.current;
+    const card = cardRef.current;
+    if (!wrapper || !card) return;
+    if (window.matchMedia(MOBILE_CAROUSEL_QUERY).matches) {
+      setCardFit({ placement: "above" });
+      return;
+    }
+    const pill = wrapper.querySelector<HTMLElement>(`#triplet-btn-${item.id}`) ?? wrapper;
+    const rect = pill.getBoundingClientRect();
+    // Full natural height of the card: the body's scrollHeight ignores any current cap.
+    const body = card.querySelector<HTMLElement>("[data-hover-card-body]");
+    const chrome = body ? card.offsetHeight - body.clientHeight : 0;
+    const natural = (body ? body.scrollHeight : card.scrollHeight) + Math.max(chrome, 0);
+    const next = fitHoverCard(rect.top, rect.bottom, window.innerHeight, natural);
+    setCardFit((current) =>
+      current.placement === next.placement && current.bodyMaxHeight === next.bodyMaxHeight
+        ? current
+        : next
+    );
+  }, [item.id]);
+
+  // While the card is open, keep it placed if the page scrolls or the window resizes.
+  const cardActiveRef = useRef(false);
+  const openHoverCard = useCallback(() => {
+    cardActiveRef.current = true;
+    placeHoverCard();
+  }, [placeHoverCard]);
+  const closeHoverCard = useCallback(() => {
+    cardActiveRef.current = false;
+  }, []);
+  useEffect(() => {
+    if (!item.hoverCard || typeof window === "undefined") return;
+    const onViewportChange = () => {
+      if (cardActiveRef.current) placeHoverCard();
+    };
+    window.addEventListener("scroll", onViewportChange, { passive: true });
+    window.addEventListener("resize", onViewportChange);
+    return () => {
+      window.removeEventListener("scroll", onViewportChange);
+      window.removeEventListener("resize", onViewportChange);
+    };
+  }, [item.hoverCard, placeHoverCard]);
 
   const themeClass = (() => {
     switch (item.theme) {
@@ -157,11 +248,17 @@ export function TripletButton({
 
   return (
     <div
+      ref={itemRef}
       className={`${styles.tripletItem} ${className}`}
       id={`triplet-item-${item.id}`}
       data-column={column}
       data-edge={columnEdge(column, columns)}
       data-expanded={canExpand ? (isExpanded ? "true" : "false") : undefined}
+      data-card-placement={item.hoverCard ? cardFit.placement : undefined}
+      onMouseEnter={item.hoverCard ? openHoverCard : undefined}
+      onMouseLeave={item.hoverCard ? closeHoverCard : undefined}
+      onFocusCapture={item.hoverCard ? openHoverCard : undefined}
+      onBlurCapture={item.hoverCard ? closeHoverCard : undefined}
     >
       {item.badge && <span className={styles.itemBadge}>{item.badge}</span>}
 
@@ -213,75 +310,83 @@ export function TripletButton({
       {/* Hover Information Card (hover on desktop/tablet, collapsible on mobile) */}
       {item.hoverCard && (
         <div
+          ref={cardRef}
           className={`${styles.hoverCard} ${hoverThemeClass}`}
           id={`hover-card-${item.id}`}
           role="region"
           aria-label={`${item.hoverCard.title} overview`}
+          style={
+            cardFit.bodyMaxHeight
+              ? ({ "--hover-card-body-max": `${cardFit.bodyMaxHeight}px` } as React.CSSProperties)
+              : undefined
+          }
         >
-          {/* Top Triangle Pointer Caret */}
+          {/* Triangle Pointer Caret (points at the pill, above or below) */}
           <span className={styles.hoverPointer} aria-hidden="true" />
 
-          {/* Card Title */}
-          <h3 className={styles.hoverCardTitle}>{preventOrphanWords(item.hoverCard.title)}</h3>
+          <div className={styles.hoverCardBody} data-hover-card-body>
+            {/* Card Title */}
+            <h3 className={styles.hoverCardTitle}>{preventOrphanWords(item.hoverCard.title)}</h3>
 
-          {/* Description Paragraph */}
-          <p className={styles.hoverCardDesc}>{item.hoverCard.description}</p>
+            {/* Description Paragraph */}
+            <p className={styles.hoverCardDesc}>{item.hoverCard.description}</p>
 
-          {/* Callout Box */}
-          <div className={styles.hoverCallout}>
-            <div className={styles.hoverCalloutIcon}>
-              {hasCdnIcon && !hoverImageError ? (
-                <img
-                  src={item.iconUrl}
-                  alt={item.iconAlt || item.hoverCard.title}
-                  className={styles.hoverIconImg}
-                  onError={() => setHoverImageError(true)}
-                />
-              ) : (
-                <span className={styles.hoverFallbackIcon}>
-                  {item.fallbackIcon}
-                </span>
-              )}
-            </div>
-
-            <span className={styles.hoverCalloutDivider} aria-hidden="true" />
-
-            <div className={styles.hoverCalloutContent}>
-              <p className={styles.hoverCalloutPrompt}>
-                {preventOrphanWords(item.hoverCard.prompt)}
-              </p>
-              {hoverActionHref ? (
-                <Link
-                  href={hoverActionHref}
-                  className={styles.hoverCalloutAction}
-                  onClick={item.hoverCard.onActionClick}
-                  aria-label={`${item.hoverCard.actionLabel || "Try It"} ${item.hoverCard.title}`}
-                  {...(isExternalHref(hoverActionHref)
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                >
-                  <span>{item.hoverCard.actionLabel || "Try It"}</span>
-                  <ArrowRight
-                    size={15}
-                    className={styles.hoverActionArrow}
-                    aria-hidden="true"
+            {/* Callout Box */}
+            <div className={styles.hoverCallout}>
+              <div className={styles.hoverCalloutIcon}>
+                {hasCdnIcon && !hoverImageError ? (
+                  <img
+                    src={item.iconUrl}
+                    alt={item.iconAlt || item.hoverCard.title}
+                    className={styles.hoverIconImg}
+                    onError={() => setHoverImageError(true)}
                   />
-                </Link>
-              ) : item.hoverCard.onActionClick ? (
-                <button
-                  type="button"
-                  className={styles.hoverCalloutAction}
-                  onClick={item.hoverCard.onActionClick}
-                  aria-label={`${item.hoverCard.actionLabel || "Try It"} ${item.hoverCard.title}`}
-                >
-                  <span>{item.hoverCard.actionLabel || "Try It"}</span>
-                  <ArrowRight
-                    size={15}
-                    className={styles.hoverActionArrow}
-                    aria-hidden="true"
-                  />
-                </button>
-              ) : null}
+                ) : (
+                  <span className={styles.hoverFallbackIcon}>
+                    {item.fallbackIcon}
+                  </span>
+                )}
+              </div>
+
+              <span className={styles.hoverCalloutDivider} aria-hidden="true" />
+
+              <div className={styles.hoverCalloutContent}>
+                <p className={styles.hoverCalloutPrompt}>
+                  {preventOrphanWords(item.hoverCard.prompt)}
+                </p>
+                {hoverActionHref ? (
+                  <Link
+                    href={hoverActionHref}
+                    className={styles.hoverCalloutAction}
+                    onClick={item.hoverCard.onActionClick}
+                    aria-label={`${item.hoverCard.actionLabel || "Try It"} ${item.hoverCard.title}`}
+                    {...(isExternalHref(hoverActionHref)
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                  >
+                    <span>{item.hoverCard.actionLabel || "Try It"}</span>
+                    <ArrowRight
+                      size={15}
+                      className={styles.hoverActionArrow}
+                      aria-hidden="true"
+                    />
+                  </Link>
+                ) : item.hoverCard.onActionClick ? (
+                  <button
+                    type="button"
+                    className={styles.hoverCalloutAction}
+                    onClick={item.hoverCard.onActionClick}
+                    aria-label={`${item.hoverCard.actionLabel || "Try It"} ${item.hoverCard.title}`}
+                  >
+                    <span>{item.hoverCard.actionLabel || "Try It"}</span>
+                    <ArrowRight
+                      size={15}
+                      className={styles.hoverActionArrow}
+                      aria-hidden="true"
+                    />
+                  </button>
+                ) : null}
+              </div>
             </div>
           </div>
         </div>
@@ -324,13 +429,6 @@ export function TripletButton({
     </div>
   );
 }
-
-/**
- * Below this width the pathway cards become a swipeable carousel and each
- * card's hover information is revealed by a collapsible instead of hover.
- * Kept in sync with the mobile media queries in TripletButton.module.css.
- */
-const MOBILE_CAROUSEL_QUERY = "(max-width: 680px)";
 
 /** Minimum horizontal drag (px) before a swipe changes the active card. */
 const SWIPE_THRESHOLD = 40;
