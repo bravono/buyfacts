@@ -2,8 +2,8 @@ import React, { type SVGProps } from "react";
 
 /** Raster assets served from /public/dashboard-animation */
 const ASSETS = {
-  person: "/dashboard-animation/image2.png",
-  background: "/dashboard-animation/image3.png",
+  person: "/dashboard-animation/image2.webp",
+  background: "/dashboard-animation/image3.webp",
 } as const;
 
 /**
