@@ -321,14 +321,9 @@
   background: transparent;
 }
 
-/*
- * Show Card on Parent Hover or keyboard focus.
- * :has(:focus-visible) rather than :focus-within: a mouse click leaves focus on
- * the pill (for example after the Rule of Three link opens in a new tab), and
- * :focus-within then kept the card open after the cursor moved away.
- */
+/* Show Card on Parent Hover or Focus Within */
 .tripletItem:hover .hoverCard,
-.tripletItem:has(:focus-visible) .hoverCard {
+.tripletItem:focus-within .hoverCard {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -337,13 +332,13 @@
 
 /* Left-column active state: no X-shift */
 .tripletItem[data-edge="start"]:hover .hoverCard,
-.tripletItem[data-edge="start"]:has(:focus-visible) .hoverCard {
+.tripletItem[data-edge="start"]:focus-within .hoverCard {
   transform: translateX(0) translateY(0);
 }
 
 /* Right-column active state: no X-shift */
 .tripletItem[data-edge="end"]:hover .hoverCard,
-.tripletItem[data-edge="end"]:has(:focus-visible) .hoverCard {
+.tripletItem[data-edge="end"]:focus-within .hoverCard {
   transform: translateX(0) translateY(0);
 }
 
@@ -592,7 +587,7 @@
   }
 
   .tripletGrid[data-columns="4"] > .tripletItem:hover .hoverCard,
-  .tripletGrid[data-columns="4"] > .tripletItem:has(:focus-visible) .hoverCard {
+  .tripletGrid[data-columns="4"] > .tripletItem:focus-within .hoverCard {
     transform: translateX(0) translateY(0);
   }
 }
@@ -721,25 +716,25 @@
 
   /* Cancel the desktop hover/focus reveal so only the collapsible controls it. */
   .tripletItem:hover .hoverCard,
-  .tripletItem:has(:focus-visible) .hoverCard,
+  .tripletItem:focus-within .hoverCard,
   .tripletItem[data-edge="start"]:hover .hoverCard,
-  .tripletItem[data-edge="start"]:has(:focus-visible) .hoverCard,
+  .tripletItem[data-edge="start"]:focus-within .hoverCard,
   .tripletItem[data-edge="end"]:hover .hoverCard,
-  .tripletItem[data-edge="end"]:has(:focus-visible) .hoverCard {
+  .tripletItem[data-edge="end"]:focus-within .hoverCard {
     transform: translateY(10px) scale(0.97);
   }
 
   .tripletItem[data-expanded="true"]:hover .hoverCard,
-  .tripletItem[data-expanded="true"]:has(:focus-visible) .hoverCard,
+  .tripletItem[data-expanded="true"]:focus-within .hoverCard,
   .tripletItem[data-edge="start"][data-expanded="true"]:hover .hoverCard,
-  .tripletItem[data-edge="start"][data-expanded="true"]:has(:focus-visible) .hoverCard,
+  .tripletItem[data-edge="start"][data-expanded="true"]:focus-within .hoverCard,
   .tripletItem[data-edge="end"][data-expanded="true"]:hover .hoverCard,
-  .tripletItem[data-edge="end"][data-expanded="true"]:has(:focus-visible) .hoverCard {
+  .tripletItem[data-edge="end"][data-expanded="true"]:focus-within .hoverCard {
     transform: translateY(0) scale(1);
   }
 
   .tripletItem:not([data-expanded="true"]):hover .hoverCard,
-  .tripletItem:not([data-expanded="true"]):has(:focus-visible) .hoverCard {
+  .tripletItem:not([data-expanded="true"]):focus-within .hoverCard {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
