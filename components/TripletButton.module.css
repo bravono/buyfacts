@@ -167,6 +167,10 @@
   box-shadow: 0 16px 34px -6px rgba(0, 196, 159, 0.55), 0 0 0 2px rgba(0, 196, 159, 0.35);
 }
 
+.themeTeal .iconWrapper {
+  background: #e3f8f1;
+}
+
 /* Icon Container inside the pill card */
 .iconWrapper {
   display: inline-flex;
@@ -217,6 +221,8 @@
   white-space: normal;
   text-align: left;
   flex: 1;
+  /* min-width: 0 lets the label shrink and wrap instead of running under the arrow. */
+  min-width: 0;
   text-wrap: balance;
   text-wrap: pretty;
   word-break: normal;
@@ -283,7 +289,7 @@
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-bottom-width: 5px;
   border-bottom-style: solid;
-  border-bottom-color: #ff5e00;
+  border-bottom-color: var(--hover-accent, #ff5e00);
   z-index: 1100;
   opacity: 0;
   visibility: hidden;
@@ -353,9 +359,46 @@
   height: 0;
   border-left: 10px solid transparent;
   border-right: 10px solid transparent;
-  border-top: 10px solid #ff5e00;
+  border-top: 10px solid var(--hover-accent, #ff5e00);
   border-bottom: none;
   z-index: 3;
+}
+
+/*
+ * Scrolling body of the card. Normally it shows everything; when the window is too
+ * short for the whole card on either side of the pill, TripletButton sets
+ * --hover-card-body-max to the room that is left and the rest scrolls inside the
+ * card, so no content is ever cut off by the window edge (Feedback Five, slide 4).
+ */
+.hoverCardBody {
+  max-height: var(--hover-card-body-max, none);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/*
+ * Not enough room above the pill (short windows, or the page scrolled so the pill
+ * sits near the top): the card opens below the pill instead, with its accent edge
+ * and caret on top.
+ */
+.tripletItem[data-card-placement="below"] .hoverCard {
+  bottom: auto;
+  top: calc(100% + 14px);
+  border-bottom-width: 1px;
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+  border-top: 5px solid var(--hover-accent, #ff5e00);
+}
+
+.tripletItem[data-card-placement="below"] .hoverCard::before {
+  bottom: auto;
+  top: -18px;
+}
+
+.tripletItem[data-card-placement="below"] .hoverPointer {
+  bottom: auto;
+  top: -13px;
+  border-top: none;
+  border-bottom: 10px solid var(--hover-accent, #ff5e00);
 }
 
 /* Hover Card Title */
@@ -466,10 +509,7 @@
 
 /* Theme: Orange (Cubicon) */
 .hoverThemeOrange {
-  border-bottom-color: #ff5e00;
-}
-.hoverThemeOrange .hoverPointer {
-  border-top-color: #ff5e00;
+  --hover-accent: #ff5e00;
 }
 .hoverThemeOrange .hoverCardTitle {
   color: #ff5e00;
@@ -487,10 +527,7 @@
 
 /* Theme: Blue (Research Libs) */
 .hoverThemeBlue {
-  border-bottom-color: #0077b6;
-}
-.hoverThemeBlue .hoverPointer {
-  border-top-color: #0077b6;
+  --hover-accent: #0077b6;
 }
 .hoverThemeBlue .hoverCardTitle {
   color: #0077b6;
@@ -508,10 +545,7 @@
 
 /* Theme: Purple (TRIAD) */
 .hoverThemePurple {
-  border-bottom-color: #7c3aed;
-}
-.hoverThemePurple .hoverPointer {
-  border-top-color: #7c3aed;
+  --hover-accent: #7c3aed;
 }
 .hoverThemePurple .hoverCardTitle {
   color: #7c3aed;
@@ -525,6 +559,25 @@
 }
 .hoverThemePurple .hoverCalloutAction:hover {
   color: #6d28d9;
+}
+
+/* Theme: Green (Rule of Three). The accent matches the green Rule of Three pill
+   (it used to fall back to Cubicon orange: Feedback Five, slide 6). */
+.hoverThemeTeal {
+  --hover-accent: #10b981;
+}
+.hoverThemeTeal .hoverCardTitle {
+  color: #0d9488;
+}
+.hoverThemeTeal .hoverCallout {
+  background-color: #ecfdf5;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+.hoverThemeTeal .hoverCalloutAction {
+  color: #0d9488;
+}
+.hoverThemeTeal .hoverCalloutAction:hover {
+  color: #0f766e;
 }
 
 /* Optional Caption Below the Button */
