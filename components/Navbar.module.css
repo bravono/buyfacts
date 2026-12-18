@@ -225,7 +225,7 @@
 
 .logoSubtitle {
   font-family: var(--font-sans);
-  font-size: clamp(0.48rem, 1.8vw, 0.65rem);
+  font-size: clamp(0.42rem, 1.1vw, 0.65rem);
   font-weight: 500;
   color: var(--interactive-orange); /* Brand Orange (#ff9900) */
   letter-spacing: 0.08em;
@@ -235,7 +235,7 @@
   text-wrap: nowrap;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .navDesktop {
     display: none;
   }
