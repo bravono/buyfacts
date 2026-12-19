@@ -275,6 +275,7 @@
   font-family: var(--font-sans);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 800;
+  color: #ffffff;
   margin: 0 0 1rem 0;
 }
 
