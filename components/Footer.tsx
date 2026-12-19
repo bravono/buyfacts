@@ -57,7 +57,7 @@ export default function Footer() {
         <div className={styles.bottomSection}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center' }}>
             <p className={styles.copyright}>
-              &copy; {new Date().getFullYear()} BuyFacts, Inc. All rights reserved.
+              Copyright 2027, BuyFacts, Inc. All Rights Reserved.
             </p>
             <span style={{ opacity: 0.3, color: 'var(--text-muted)' }}>•</span>
             {/* <Link
