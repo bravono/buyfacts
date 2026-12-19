@@ -1749,20 +1749,20 @@ function HomeContent() {
             <div className={styles.memberCard} id="team-member-guduspa">
               <div className={styles.imageWrapper}>
                 <img
-                  src="/gunduspa.jpg"
-                  alt="Gunduspa Kumar"
+                  src="/guduspa.jpg"
+                  alt="Guduspa Kumar"
                   className={styles.memberImg}
                 />
               </div>
               <div className={styles.memberInfo}>
-                <h3 className={styles.memberName}>Gunduspa Kumar</h3>
+                <h3 className={styles.memberName}>Guduspa Kumar</h3>
                 <span className={styles.memberRole}>
                   Super Intelligence (SI)
                   <br></br>
                   Analysis and Analytics
                 </span>
                 <p className={styles.memberBio}>
-                  Gunduspa translates raw data patterns into predictive models.
+                  Guduspa translates raw data patterns into predictive models.
                   He designs quantitative Super Intelligence (SI) scoring
                   mechanisms to visualize B2B buyer intent.
                 </p>
@@ -1823,11 +1823,11 @@ function HomeContent() {
                   Interactive 3D & Web Development
                 </span>
                 <p className={styles.memberBio}>
-                  Ahbideen works in interactive 3D, web and software — using
-                  Three.js and WebGL to build experiences people can explore,
-                  move through and use. His skill areas include 3D modelling and
-                  animation, interactive interfaces, and full-stack web
-                  development.
+                  Ahbideen leads interactive 3D and web projects, managing
+                  strategy, team coordination, and end-to-end delivery. Using
+                  Three.js and WebGL, he combines 3D modeling, animation,
+                  interactive interfaces, and full-stack development to guide
+                  teams in creating engaging experiences for users.
                 </p>
               </div>
             </div>
