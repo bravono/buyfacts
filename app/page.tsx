@@ -71,15 +71,15 @@ const TRIAD_VIDEO_CDN =
 // version arrives, upload it and replace that entry's src.
 const CMO_VIDEOS: ReadonlyArray<{ id: string; title: string; src: string }> = [
   // File: Cubicon_Coffee_Cup_Low_Res.mp4 (Robert, Dec 17)
-  { id: "cubicon-coffee", title: "Cubicon over Coffee", src: "" },
+  { id: "cubicon-coffee", title: "Cubicon over Coffee", src: "https://s3.buyfacts.com/buyfacts-public-assets/media/1797614125499-fakokx-Cubicon_Coffee_Cup_Low_Res.mp4" },
   // File: the Cubicon standalone video
   { id: "cubicon-cmo", title: "Cubicon for the CMO", src: "" },
   // File: the Rule of Three standalone video
   { id: "rule-of-three-cmo", title: "Rule of Three for the CMO", src: "" },
   // File: TRIAD_Full_Overview_Revised.mp4, with graphics (Robert, Dec 17); replaces the TRIAD standalone
-  { id: "triad-cmo", title: "TRIAD for the CMO", src: "" },
+  { id: "triad-cmo", title: "TRIAD for the CMO", src: "https://s3.buyfacts.com/buyfacts-public-assets/media/1797613918946-gy24hf-TRIAD_Full_Overview_Revised.mp4" },
   // File: the Research Libs standalone video
-  { id: "research-libs-cmo", title: "Research Libs for the CMO", src: "" },
+  { id: "research-libs-cmo", title: "Research Libs for the CMO", src: "https://s3.buyfacts.com/buyfacts-public-assets/media/1797613351145-0a4xyy-Research_Libs_-_An_Introduction_for_CMOs.mp4" },
 ];
 
 // Video player below The Great Eight: the first entry plays by default and the
