@@ -1394,6 +1394,7 @@
   letter-spacing: 0.05em;
   margin-bottom: 1.2rem;
   display: block;
+  text-wrap: balance;
 }
 
 .memberBio {
