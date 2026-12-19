@@ -8,8 +8,13 @@ import {
   ExternalLink,
   Sparkles,
   Layers,
+  Printer,
 } from "lucide-react";
 import styles from "./RuleOfThreeViewer.module.css";
+import ShareButton from "@/components/common/ShareButton";
+
+/** Shared links go to the Rule of Three start page, where the intro video sits. */
+export const RULE_OF_THREE_SHARE_PATH = "/rule-of-three";
 
 interface RouteTab {
   id: string;
@@ -18,6 +23,8 @@ interface RouteTab {
 }
 
 const ROUTE_TABS: RouteTab[] = [
+  { id: "start", label: "Start", subPath: "home" },
+  { id: "rule-list", label: "Rule List", subPath: "RuleList" },
   { id: "welcome", label: "Welcome", subPath: "welcome" },
   { id: "active", label: "Active Survey", subPath: "activemode" },
   { id: "marketing", label: "Push Marketing", subPath: "push-marketing" },
@@ -26,7 +33,7 @@ const ROUTE_TABS: RouteTab[] = [
 ];
 
 export default function RuleOfThreeViewer() {
-  const [activeTab, setActiveTab] = useState<string>("welcome");
+  const [activeTab, setActiveTab] = useState<string>("start");
   const [iframeKey, setIframeKey] = useState<number>(0);
   const [isIframeLoaded, setIsIframeLoaded] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
@@ -46,9 +53,39 @@ export default function RuleOfThreeViewer() {
     setIframeKey((prev) => prev + 1);
   };
 
+  // Print (or Save as PDF from the print dialog) whatever the guest is looking at in the app.
+  const handlePrint = () => {
+    const win = iframeRef.current?.contentWindow;
+    try {
+      if (win) {
+        win.focus();
+        win.print();
+        return;
+      }
+    } catch {
+      // fall through to printing the page
+    }
+    window.print();
+  };
+
   const toggleFullscreen = useCallback(() => {
     setIsFullscreen((prev) => !prev);
   }, []);
+
+  // The SSR'd iframe can finish loading before hydration, so onLoad never fires; catch that case.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const win = iframeRef.current?.contentWindow;
+      try {
+        if (win && win.location.href !== "about:blank" && win.document.readyState === "complete") {
+          setIsIframeLoaded(true);
+        }
+      } catch {
+        // cross-origin access would throw; onLoad still covers that path
+      }
+    });
+    return () => cancelAnimationFrame(id);
+  }, [iframeKey, activeTab]);
 
   // Listen for Escape key to close fullscreen
   useEffect(() => {
@@ -90,6 +127,26 @@ export default function RuleOfThreeViewer() {
           </div>
 
           <div className={styles.toolbarRight}>
+            <ShareButton
+              id="r3-share-btn"
+              url={RULE_OF_THREE_SHARE_PATH}
+              title="Rule of Three | BuyFacts"
+              text="Rule of Three simplifies what to focus on, using best practices from around the world."
+              className={styles.actionBtn}
+            />
+
+            <button
+              type="button"
+              id="r3-print-btn"
+              className={styles.actionBtn}
+              onClick={handlePrint}
+              title="Print or save as PDF"
+              aria-label="Print or save as PDF"
+            >
+              <Printer size={14} />
+              <span>Print / Save PDF</span>
+            </button>
+
             <button
               type="button"
               className={styles.actionBtn}

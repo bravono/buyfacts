@@ -182,15 +182,14 @@ export async function sendCubiconRegistrationEmails(data: CubiconRegistrationDat
                     Thank you for applying to the <strong>Cubicon Founding Client Program</strong>. We have received and confirmed your registration as an early founding partner.
                   </p>
                   <p style="margin: 0 0 18px 0; color: #cbd5e1; font-size: 15px; line-height: 1.6;">
-                    As a founding partner, your organization secures preferential lifetime wholesale rate locks, evaluation tools, and priority access to our 3D visual participant validation suite.
+                    As a founding partner, your organization secures a Founding Client per-touch rate, evaluation tools, and priority access to our 3D visual participant validation suite.
                   </p>
 
                   <div style="background-color: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 20px 24px; margin: 24px 0;">
                     <p style="margin: 0 0 12px 0; color: #38bdf8; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Your Founding Client Privileges</p>
                     <ul style="margin: 0; padding-left: 20px; color: #cbd5e1; font-size: 14px; line-height: 1.8;">
-                      <li><strong>30% Permanent Wholesale Price:</strong> Permanent list price lock below commercial launch rates.</li>
-                      <li><strong>Real-World Taste Test:</strong> Single-study validation evaluation on an upcoming survey project.</li>
-                      <li><strong>Taste Test:</strong> Try Cubicon in your own survey for a total of $100.</li>
+                      <li><strong>$0.005 Per-Touch Founding Rate:</strong> Your starting rate for future Cubicon projects is $0.005 per touch (half a cent), increasing by no more than 10% over the previous year’s rate.</li>
+                      <li><strong>Real-World Taste Test:</strong> For a total of $100, evaluate Cubicon on your own project. The $100 fee is payable in advance and is nonrefundable.</li>
                       <li><strong>Priority Roadmap Access:</strong> Early access to future BuyFacts innovations and method enhancements.</li>
                     </ul>
                   </div>
@@ -715,20 +714,20 @@ export async function sendClientOnboardingEmail(data: {
     const emailRes = await resend.emails.send({
       from: DEFAULT_FROM_EMAIL,
       to: [email],
-      subject: "Welcome to the Qubicorn Panel — Your Client ID is Inside",
+      subject: "Welcome to the Cubicon Panel — Your Client ID is Inside",
       html: `
         <!DOCTYPE html>
         <html>
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Qubicorn Panel — Client Onboarding</title>
+            <title>Cubicon Panel — Client Onboarding</title>
           </head>
           <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #0d1117; color: #e6edf3; margin: 0; padding: 24px;">
             <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 600px; margin: 0 auto; background-color: #161b22; border: 1px solid #30363d; border-radius: 8px; overflow: hidden;">
               <tr>
                 <td style="padding: 32px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-bottom: 2px solid #8b5cf6;">
-                  <h1 style="margin: 0; color: #ffffff; font-size: 24px; font-weight: 700;">BuyFacts&reg; Qubicorn</h1>
+                  <h1 style="margin: 0; color: #ffffff; font-size: 24px; font-weight: 700;">BuyFacts&reg; Cubicon</h1>
                   <p style="margin: 4px 0 0 0; color: #a78bfa; font-size: 14px;">Founding Client Panel — Onboarding</p>
                 </td>
               </tr>
@@ -736,7 +735,7 @@ export async function sendClientOnboardingEmail(data: {
                 <td style="padding: 32px;">
                   <h2 style="margin: 0 0 16px 0; color: #f8fafc; font-size: 20px;">Welcome, ${escapeHtml(name)}!</h2>
                   <p style="margin: 0 0 20px 0; color: #cbd5e1; font-size: 15px; line-height: 1.6;">
-                    Your payment has been confirmed and your Qubicorn Founding Client panel access is now active${company ? ` for <strong>${escapeHtml(company)}</strong>` : ""}.
+                    Your payment has been confirmed and your Cubicon Founding Client panel access is now active${company ? ` for <strong>${escapeHtml(company)}</strong>` : ""}.
                   </p>
 
                   <p style="margin: 0 0 12px 0; color: #94a3b8; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Your Client ID</p>
@@ -744,9 +743,9 @@ export async function sendClientOnboardingEmail(data: {
                     <span style="font-family: 'Courier New', Courier, monospace; font-size: 28px; font-weight: 700; color: #a78bfa; letter-spacing: 4px;">${escapeHtml(clientId)}</span>
                   </div>
 
-                  <p style="margin: 0 0 12px 0; color: #94a3b8; font-size: 14px; font-weight: 600;">How to send respondents to Qubicorn</p>
+                  <p style="margin: 0 0 12px 0; color: #94a3b8; font-size: 14px; font-weight: 600;">How to send respondents to Cubicon</p>
                   <p style="margin: 0 0 16px 0; color: #cbd5e1; font-size: 14px; line-height: 1.6;">
-                    When directing a respondent from your survey platform to Qubicorn, construct a URL with these three query parameters:
+                    When directing a respondent from your survey platform to Cubicon, construct a URL with these three query parameters:
                   </p>
                   <div style="background-color: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 16px; margin-bottom: 24px; font-family: 'Courier New', Courier, monospace; font-size: 13px; color: #38bdf8; word-break: break-all;">
                     ${escapeHtml(baseUrl)}/cubicon?clientId=${escapeHtml(clientId)}&amp;respondentId={RESPONDENT_ID}&amp;callbackUrl={YOUR_REDIRECT_URL}
@@ -768,7 +767,7 @@ export async function sendClientOnboardingEmail(data: {
                   </table>
 
                   <p style="margin: 0 0 16px 0; color: #cbd5e1; font-size: 14px; line-height: 1.6;">
-                    After the respondent completes the Qubicorn puzzle, they will be redirected to your <code style="background:#0d1117; padding:2px 6px; border-radius:4px; font-size:13px; color:#38bdf8;">callbackUrl</code> with these parameters appended:
+                    After the respondent completes the Cubicon puzzle, they will be redirected to your <code style="background:#0d1117; padding:2px 6px; border-radius:4px; font-size:13px; color:#38bdf8;">callbackUrl</code> with these parameters appended:
                   </p>
                   <div style="background-color: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 16px; margin-bottom: 24px; font-family: 'Courier New', Courier, monospace; font-size: 13px; color: #38bdf8; word-break: break-all;">
                     {callbackUrl}?respondentId={ID}&amp;result=pass&amp;ts={timestamp}&amp;sig={hmac_signature}

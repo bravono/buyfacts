@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { prisma } from "../lib/prisma";
+import { dbUnavailable } from "./test-env";
 
 test("Cubicon Analytics & Share Test Suite", async (t) => {
-  await t.test("Prisma CubiconShare Model Persistence", async () => {
+  const noDb = await dbUnavailable();
+  await t.test("Prisma CubiconShare Model Persistence", { skip: noDb }, async () => {
     const testSender = `test_sender_${Date.now()}@example.com`;
     const testReceiver = `test_receiver_${Date.now()}@example.com`;
 
@@ -34,7 +36,7 @@ test("Cubicon Analytics & Share Test Suite", async (t) => {
     assert.equal(found.receiverName, "Alex Johnson");
   });
 
-  await t.test("Prisma FeedbackSubmission Model Persistence", async () => {
+  await t.test("Prisma FeedbackSubmission Model Persistence", { skip: noDb }, async () => {
     const feedback = await prisma.feedbackSubmission.create({
       data: {
         userId: "user_test_456",
@@ -50,7 +52,7 @@ test("Cubicon Analytics & Share Test Suite", async (t) => {
     assert.equal(feedback.userEmail, "reviewer@example.com");
   });
 
-  await t.test("Referral Conversion Matching Logic", async () => {
+  await t.test("Referral Conversion Matching Logic", { skip: noDb }, async () => {
     const senderEmail = `advocate_${Date.now()}@example.com`;
     const receiver1 = `converted_${Date.now()}@example.com`;
     const receiver2 = `pending_${Date.now()}@example.com`;

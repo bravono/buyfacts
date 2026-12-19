@@ -214,7 +214,7 @@ Handles Cubicon Founding Client Program applications (Section 8).
   - No database registration record or client confirmation emails are sent prematurely.
   - A tailored email verification request is dispatched to the user's business email with a 24-hour token.
   - Upon clicking the verification link (`/api/verify-email?token=...`), the registration is committed to `cubicon_registrations` and a personalized confirmation email is dispatched.
-  - Confirmation emails greet the registrant by name and detail their founding privileges (wholesale lock, $100 taste-test trial, priority roadmap access) while omitting raw technical registration metrics.
+  - Confirmation emails greet the registrant by name and detail their founding privileges ($0.005 per-touch Founding Client rate, $100 nonrefundable taste test, priority roadmap access) while omitting raw technical registration metrics.
 
 #### `POST /api/cubicon-feedback`
 Records non-anonymous user feedback and star rating (Section 9.4).
@@ -838,8 +838,8 @@ The interactive 3D spatial solver is embedded via an `iframe` at `/cubicon` from
     - **Interactive Viewport**: 1-minute video preview and embedded 3D spatial puzzle solver.
     - **Cubicon Founding Client Invitation** (`#founding-client-invitation`): Invitation statement for qualified organizations to become first users of revolutionary validation methods prior to commercial launch, featuring dual action buttons for "Apply Now" (scrolling to `#founding-client`) and "Founding Client Benefits" (scrolling to `#founding-client-benefits`).
     - **Why We Created Cubicon**: Addressing bot pollution in online research through visual validation methods and delivering real data from real people.
-    - **Founding Client Benefits** (`#founding-client-benefits`): 30% permanent wholesale pricing, real-world project taste test, referral bonus, and priority access to future enhancements.
-    - **Founding Client Requirements**: US headquartered B2B registration, $100 taste test trial ("Try Cubicon in your own survey for a total of $100"), and 60-day project commencement window.
+    - **Founding Client Benefits** (`#founding-client-benefits`): $0.005 per-touch Founding Client rate (max 10% annual increase), real-world project taste test, referral bonus, and priority access to future enhancements.
+    - **Foundation Client Requirements**: US headquartered B2B registration, $100 taste test payable in advance and nonrefundable, and project start within 60 days of purchase.
     - **Founding Client Registration** (`#founding-client`, `#register-form`, `#founding-client-form`): Immediate registration form with contact fields, priority scoring model, and 3D human verification.
 
 ---
@@ -944,14 +944,14 @@ Section 2 (`#portfolio` in `app/page.tsx`, styled in `app/page.module.css`) pres
    - Trust Badges: Sleek pill badges with dot indicators ("Peer Share for Real People", "No Cash Incentive Stigma", "Participants Provide Accurate Data").
    - Callout Banner: Highlight banner with heading "Fresh Thinking, Practical Ideas, More Value from Your Findings" and descriptive copy "Eight perspectives on making research more useful, from designing the survey to putting what you learn to work."
 2. **8 Pillar Cards with Exact Updated Titles**:
-   - **Card 01**: "Targeting Your Survey" (Icon: `BuyFacts_Survey_Hosting.svg`, Teal)
+   - **Card 01**: "Target the Right Survey Length" (Icon: `BuyFacts_Survey_Hosting.svg`, Teal)
    - **Card 02**: "The Allure of Too Many Choices" (Icon: `BuyFacts_Early_Recognition.svg`, Gold)
-   - **Card 03**: "Stories Supported by Facts" (Icon: `BuyFacts_Research_Tools_Concept.svg`, Grey)
-   - **Card 04**: "The Top Ten Market Research Best Practices" (Icon: `BuyFacts_Best_Practices_Keystone.svg`, Sky Blue)
-   - **Card 05**: "The Art of Asking Great Survey Questions" (Icon: `BuyFacts_Question_Design.svg`, Lime Green)
-   - **Card 06**: "Executives Want Insight, Not Coffee Cards" (Icon: `BuyFacts_Value_Quantification.svg`, Coral)
+   - **Card 03**: "The Best of Both Worlds: Stories Supported by Facts" (Icon: `BuyFacts_Research_Tools_Concept.svg`, Grey)
+   - **Card 04**: "Survey Says..." (Icon: `BuyFacts_Best_Practices_Keystone.svg`, Sky Blue)
+   - **Card 05**: "Question Creation" (Icon: `BuyFacts_Question_Design.svg`, Lime Green)
+   - **Card 06**: "Executives Want Peer Comparison, Not Coffee Cards" (Icon: `BuyFacts_Value_Quantification.svg`, Coral)
    - **Card 07**: "Build Content Fast from Survey Findings" (Icon: `BuyFacts_Thought_Leadership_TL1.svg`, Teal)
-   - **Card 08**: "Avoid Death from Doubt" (Icon: `BuyFacts_Bot_Detection.svg`, Accent Gold)
+   - **Card 08**: "Inclusive Stakeholder Engagement: Avoid Death from Doubt" (Icon: `BuyFacts_Bot_Detection.svg`, Accent Gold)
 3. **Clickable Card Interactivity & Lightbox Modal**:
    - Every card is fully interactive (`role="button"`, `tabIndex={0}`, hover micro-interactions, keyboard Enter/Space support).
    - Clicking any card opens a dedicated **Great Eight Modal Lightbox** directly on the home page.

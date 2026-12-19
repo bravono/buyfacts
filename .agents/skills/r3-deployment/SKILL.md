@@ -9,15 +9,15 @@ metadata:
 
 # Rule of Three (R3) Deployment Guide
 
-This skill documents how to build and deploy the embedded version of the **Rule of Three (R3)** platform (`C:\Users\USER\R3`) into the **BuyFacts** Next.js platform (`public/rule-of-three-app/` and `/rule-of-three`).
+This skill documents how to build and deploy the embedded version of the **Rule of Three (R3)** platform (`G:\Robert Johnson\Rule of Three (R3) concept\r3`) into the **BuyFacts** Next.js platform (`public/rule-of-three-app/` and `/rule-of-three`).
 
 ---
 
 ## 1. Architecture Overview
 
-- **Source Repository**: `C:\Users\USER\R3` (Vite + React + Redux + React-Router-DOM v7)
-- **Deployment Target**: `c:\Users\USER\BuyFacts\public\rule-of-three-app\` (Embedded via Next.js `<iframe>` at `/rule-of-three` or `/r3`, and direct static route `/rule-of-three-app/index.html`)
-- **Embedded Route**: `c:\Users\USER\BuyFacts\app\rule-of-three\page.tsx` using `RuleOfThreeViewer` component (`components/r3/RuleOfThreeViewer.tsx`)
+- **Source Repository**: `G:\Robert Johnson\Rule of Three (R3) concept\r3` (Vite + React + Redux + React-Router-DOM v7). Override with the `R3_SOURCE_DIR` env var; `..\R3` is the fallback.
+- **Deployment Target**: `G:\Robert Johnson\buyfacts\public\rule-of-three-app\` (Embedded via Next.js `<iframe>` at `/rule-of-three` or `/r3`, and direct static route `/rule-of-three-app/index.html`)
+- **Embedded Route**: `G:\Robert Johnson\buyfacts\app\rule-of-three\page.tsx` using `RuleOfThreeViewer` component (`components/r3/RuleOfThreeViewer.tsx`)
 - **Sub-Route Pathways**:
   - `/welcome`: Welcome orientation and framework introduction
   - `/activemode`: Active respondent surveying mode
@@ -30,8 +30,9 @@ This skill documents how to build and deploy the embedded version of the **Rule 
 ## 2. Configuration Requirements
 
 ### A. Sub-Path Base Configuration (`vite.config.js`)
-- **Setting**: Set `base: process.env.VITE_BASE || '/rule-of-three-app/'` in `C:\Users\USER\R3\vite.config.js`.
-- **Reason**: R3 is served from the `/rule-of-three-app/` sub-path. Setting the base ensures assets and internal links resolve correctly to `/rule-of-three-app/assets/...`.
+- **Setting**: `base: process.env.VITE_BASE || '/'` in `G:\Robert Johnson\Rule of Three (R3) concept\r3\vite.config.js` (standalone stays at `/`). The bundler builds with `npx vite build --base=/rule-of-three-app/`.
+- **Reason**: R3 is served from the `/rule-of-three-app/` sub-path. The base rewrites `index.html` and CSS `url()` paths to `/rule-of-three-app/assets/...`.
+- **Caveat**: hard-coded `"/assets/..."` strings in JSX are not rewritten by Vite. They still resolve through the Referer-based `/assets/:path*` rewrites in `next.config.ts`, so keep those rewrites.
 
 ### B. React Router DOM Routing Architecture (`src/main.jsx`)
 - **Setting**: R3 uses `BrowserRouter` with `basename` set dynamically:
@@ -60,11 +61,13 @@ npm run embed-r3
 ```
 
 This runs `scripts/bundle-r3.js`, which:
-1. Validates the source repository at `C:\Users\USER\R3`.
-2. Runs `npm run build` in the R3 directory with `VITE_BASE=/rule-of-three-app/`.
-3. Verifies generated build artifacts in `dist/`.
-4. Copies the output files cleanly into `c:\Users\USER\BuyFacts\public\rule-of-three-app/`.
-5. Verifies `index.html` and bundled assets exist.
+1. Resolves the source repository: `$R3_SOURCE_DIR`, then `G:\Robert Johnson\Rule of Three (R3) concept\r3`, then `G:\Robert Johnson\R3`.
+2. Runs `npx vite build --base=/rule-of-three-app/` in that directory.
+3. Verifies `dist/index.html` references `/rule-of-three-app/assets/`.
+4. Deletes files in `public/rule-of-three-app/assets/` that are not in the new `dist/assets/` (always keeps `Arrow Up.svg`), then copies `dist/` into `G:\Robert Johnson\buyfacts\public\rule-of-three-app\`.
+5. Verifies the preserved assets exist. The integration test then checks that every `/assets/*` and `/fonts/*` path in the bundle exists on disk.
+
+Any image the app uses must live in the R3 repo's `public/assets/`, or the stale-file sweep deletes it from BuyFacts.
 
 ### Unified All-Tools Build
 To build all four embedded tools in sequence:

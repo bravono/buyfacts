@@ -157,6 +157,10 @@
   border: 0;
 }
 
+.interactiveSection {
+  margin-bottom: 3.5rem;
+}
+
 .videoSection {
   margin-bottom: 3.5rem;
 }
@@ -335,4 +339,10 @@
     grid-template-columns: 1fr;
     gap: 1.25rem;
   }
+}
+
+.shareRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.25rem;
 }

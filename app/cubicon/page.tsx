@@ -158,9 +158,9 @@ const SLIDES: SlideItem[] = [
     heading: "Puzzle 3 of 3",
     image:
       "https://s3.buyfacts.com/buyfacts-public-assets/cubicon/1788505111935-1nfl7g-Puzzle3_explainer.webp",
-    description: "Where does his next go?",
+    description: "Where does his next drink go?",
     details:
-      "Complete the final validation test. Locate the place where she puts the drink.",
+      "Complete the final validation test. Locate the place where he puts the drink.",
   },
 ];
 
@@ -1107,7 +1107,7 @@ export default function CubiconPage() {
                   className="btn btn-primary"
                   style={{ padding: "0.8rem 1.6rem", fontSize: "0.95rem" }}
                 >
-                  Try Qubicorn Demo Mode
+                  Try Cubicon Demo Mode
                 </button>
                 <Link
                   href="/"
@@ -1521,7 +1521,7 @@ export default function CubiconPage() {
             >
               BuyFacts is inviting qualified organizations to become the first
               users of Cubicon&apos;s revolutionary validation method, designed
-              to insure genuine human survey participation prior to pending
+              to ensure genuine human survey participation prior to pending
               commercial launch.
             </p>
             <div
@@ -1639,7 +1639,7 @@ export default function CubiconPage() {
               </div>
               <h3 className={styles.cardTitle}>Visual Validation Methods</h3>
               <p className={styles.cardText}>
-                Cubicon improves human survey participation though visual
+                Cubicon improves human survey participation through visual
                 validation methods that automated bots are incapable evaluating.
               </p>
             </div>
@@ -1676,23 +1676,25 @@ export default function CubiconPage() {
             <span className={styles.sectionTag}>EXCLUSIVE PRIVILEGES</span>
             <h2 className={styles.sectionTitle}>Founding Client Benefits</h2>
             <p className={styles.sectionDesc}>
-              As an early founding partner, your organization will receive
-              lifetime preferential rate locks and custom evaluation tools.
+              As an early founding partner, your organization will receive a
+              Founding Client per-touch rate and custom evaluation tools.
             </p>
           </div>
 
           <div className={styles.benefitsGrid}>
             <div className={styles.benefitCard}>
-              <span className={styles.benefitBadge}>PERMANENT</span>
+              <span className={styles.benefitBadge}>PRICING</span>
               <div className={styles.benefitIcon}>
                 <Zap size={32} />
               </div>
               <h3 className={styles.benefitTitle}>
-                Permanent Wholesale Pricing
+                $0.005 Per-Touch Founding Rate
               </h3>
               <p className={styles.benefitDesc}>
-                Permanent wholesale pricing 30% below current and future Cubicon
-                prices
+                As a registered Founding Client, your starting rate for future
+                Cubicon projects is $0.005 per touch (half a cent). Your
+                per-touch rate may increase by no more than 10% over the
+                previous year’s rate.
               </p>
             </div>
 
@@ -1769,9 +1771,10 @@ export default function CubiconPage() {
                 $100 Trial Taste Test Investment
               </h3>
               <p className={styles.reqDesc}>
-                $100 investment to complete the trial taste test survey. Try
-                Cubicon in your own survey for a total of $100. In tests to
-                date, bot participation often exceeded 30%.
+                For a total of $100, you can evaluate Cubicon on your own
+                project. The $100 fee is payable in advance and is
+                nonrefundable. In tests to date, bot participation often
+                exceeded 30%.
               </p>
             </div>
 
@@ -1779,7 +1782,7 @@ export default function CubiconPage() {
               <div className={styles.reqNumber}>03</div>
               <h3 className={styles.reqTitle}>60-Day Start Requirement</h3>
               <p className={styles.reqDesc}>
-                Survey or online must begin within 60 days of registration
+                Your project must begin within 60 days of purchase.
               </p>
             </div>
           </div>

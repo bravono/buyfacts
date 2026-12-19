@@ -1745,3 +1745,159 @@
   margin: 0;
   line-height: 1.4;
 }
+
+/* Edge mascot "Getting Started" tour (inside .welcomeOverlay) */
+.edgeTour {
+  /* auto margins centre the tour but let it scroll from the top when the frame is short */
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+  max-width: 720px;
+}
+
+.edgeTourBody {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.edgeMascot {
+  flex: 0 0 auto;
+  width: clamp(72px, 26%, 180px);
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+}
+
+.edgeTourText {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.edgeTourText strong {
+  color: var(--color-accent-green-mint, #42ea86);
+}
+
+.edgeTourStepLabel {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  margin-bottom: 0.35rem;
+}
+
+.edgeTourDots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.edgeTourDot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.edgeTourDotActive {
+  background: var(--color-accent-green-mint, #42ea86);
+  border-color: var(--color-accent-green-mint, #42ea86);
+  transform: scale(1.2);
+}
+
+.edgeTourFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.edgeTourCheckbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.edgeTourNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.edgeTourBtnGhost,
+.edgeTourBtnPrimary {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.edgeTourBtnGhost {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e2e8f0 !important;
+}
+
+.edgeTourBtnGhost:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.edgeTourBtnGhost[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.edgeTourBtnPrimary {
+  background: var(--color-orange-1, #ff9900);
+  border: 1px solid var(--color-orange-1, #ff9900);
+  color: #ffffff !important;
+}
+
+.edgeTourBtnPrimary:hover {
+  box-shadow: 0 2px 8px rgba(255, 153, 0, 0.45);
+}
+
+.edgeTourDot:focus-visible,
+.edgeTourBtnGhost:focus-visible,
+.edgeTourBtnPrimary:focus-visible,
+.edgeTourCheckbox input:focus-visible {
+  outline: 2px solid var(--color-accent-green-mint, #42ea86);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .edgeTourBody {
+    gap: 0.75rem;
+  }
+  .edgeMascot {
+    width: 72px;
+  }
+  .edgeTourBtnGhost,
+  .edgeTourBtnPrimary {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edgeTourDot {
+    transition: none;
+  }
+}

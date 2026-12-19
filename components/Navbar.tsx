@@ -3,8 +3,18 @@
 import React, { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
 import styles from "./Navbar.module.css";
+
+// Products called out under the PRODUCTS menu, in the same order as the
+// Innovations dashboard buttons, so Research Libs and the other tools are
+// reachable from the top menu.
+const PRODUCT_LINKS = [
+  { id: "cubicon", label: "Cubicon", href: "/cubicon" },
+  { id: "research-libs", label: "Research Libs", href: "/research-lib" },
+  { id: "triad", label: "TRIAD", href: "/triad" },
+  { id: "rule-of-three", label: "Rule of Three", href: "/rule-of-three" },
+] as const;
 
 export interface NavbarProps {
   hideOnScroll?: boolean;
@@ -154,7 +164,9 @@ export default function Navbar({
   };
 
   const isHomeActive = pathname === "/";
-  const isInnovationsActive = pathname === "/products-services";
+  const isInnovationsActive =
+    pathname === "/products-services" ||
+    PRODUCT_LINKS.some((product) => pathname.startsWith(product.href));
   const isResearchActive = pathname === "/research-imperatives";
   const isCubiconActive = pathname.startsWith("/cubicon");
   const isVaultActive = pathname.startsWith("/vault");
@@ -197,14 +209,40 @@ export default function Navbar({
             HOME
           </Link>
 
-          <Link
-            href="/products-services"
-            className={`${styles.navLink} ${isInnovationsActive ? styles.navLinkActive : ""}`}
-            id="nav-link-innovations"
-            onClick={() => setIsContactCollapsed(false)}
-          >
-            INNOVATIONS THAT SAVE TIME
-          </Link>
+          <div className={styles.dropdown}>
+            <Link
+              href="/products-services"
+              className={`${styles.navLink} ${styles.dropdownTrigger} ${isInnovationsActive ? styles.navLinkActive : ""}`}
+              id="nav-link-innovations"
+              aria-haspopup="true"
+              onClick={() => setIsContactCollapsed(false)}
+            >
+              PRODUCTS <ChevronDown size={12} className={styles.dropdownChevron} />
+            </Link>
+            <div className={styles.dropdownMenu} role="menu" aria-label="Products">
+              <Link
+                href="/products-services"
+                className={styles.dropdownItem}
+                id="nav-product-all"
+                role="menuitem"
+                onClick={() => setIsContactCollapsed(false)}
+              >
+                All Products
+              </Link>
+              {PRODUCT_LINKS.map((product) => (
+                <Link
+                  key={product.id}
+                  href={product.href}
+                  className={styles.dropdownItem}
+                  id={`nav-product-${product.id}`}
+                  role="menuitem"
+                  onClick={() => setIsContactCollapsed(false)}
+                >
+                  {product.label}
+                </Link>
+              ))}
+            </div>
+          </div>
 
           <Link
             href="/research-imperatives"
@@ -297,8 +335,22 @@ export default function Navbar({
             className={`${styles.mobileNavLink} ${isInnovationsActive ? styles.mobileNavLinkActive : ""}`}
             id="mob-link-innovations"
           >
-            INNOVATIONS THAT SAVE TIME
+            PRODUCTS
           </Link>
+          {PRODUCT_LINKS.map((product) => (
+            <Link
+              key={product.id}
+              href={product.href}
+              onClick={() => {
+                closeMobileMenu();
+                setIsContactCollapsed(false);
+              }}
+              className={`${styles.mobileNavLink} ${styles.mobileSubLink} ${pathname.startsWith(product.href) ? styles.mobileNavLinkActive : ""}`}
+              id={`mob-product-${product.id}`}
+            >
+              {product.label}
+            </Link>
+          ))}
           <Link
             href="/research-imperatives"
             onClick={() => {

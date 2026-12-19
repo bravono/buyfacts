@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import TransportControls from "./media/TransportControls";
+import EdgeTour from "./media/EdgeTour";
+import { isTourDismissed, safeLocalStorage } from "../lib/edgeMascotManifest";
 import { useMediaTransport } from "./media/useMediaTransport";
 import { useResponsiveVideoSrc } from "./media/useResponsiveVideoSrc";
 import {
@@ -27,6 +29,7 @@ import {
   fetchAndConvertDocx,
   getDocumentProxyUrl,
   isUnreachableForThirdParty,
+  sanitizeDocxHtml,
 } from "../lib/document-parser";
 
 export interface MediaPlayerProps {
@@ -87,6 +90,12 @@ function safeHost(url?: string): string {
   } catch {
     return url;
   }
+}
+
+/** Other tabs changing "Don't show again". The server snapshot is false, so hydration matches. */
+function subscribeTourDismissed(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
 }
 
 function isYouTubeUrl(url?: string): boolean {
@@ -168,6 +177,15 @@ function MediaPlayerScreen({
     setSyncedShowWelcome(showWelcome);
     if (showWelcome !== undefined) setIsWelcomeActive(showWelcome);
   }
+  // The Edge tour fills the welcome overlay unless the visitor chose "Don't show again";
+  // the Getting Started Tour button reopens it regardless (and on players with no welcome).
+  const tourDismissed = useSyncExternalStore(
+    subscribeTourDismissed,
+    () => isTourDismissed(safeLocalStorage()),
+    () => false,
+  );
+  const [tourRequested, setTourRequested] = useState(false);
+  const isTourActive = isWelcomeActive && (tourRequested || !tourDismissed);
 
   // Section 6: Video opening state and In Depth preview states
   const [videoMode, setVideoMode] = useState<"idle" | "opening" | "playing">(
@@ -201,7 +219,7 @@ function MediaPlayerScreen({
   const screenFrameRef = useRef<HTMLDivElement>(null);
 
   const displayTitle = isWelcomeActive
-    ? welcomeTitle || ""
+    ? welcomeTitle || title || ""
     : title || "";
   const displayTagline = isWelcomeActive
     ? welcomeTagline || ""
@@ -278,7 +296,7 @@ function MediaPlayerScreen({
         if (!isMounted) return;
         setDocResult(
           result.success && result.html
-            ? { url: inlineDocxUrl, html: result.html }
+            ? { url: inlineDocxUrl, html: sanitizeDocxHtml(result.html) }
             : {
                 url: inlineDocxUrl,
                 error: result.error || "Failed to convert Word document to HTML",
@@ -319,6 +337,17 @@ function MediaPlayerScreen({
     onNextMedia?.();
   };
 
+  const closeWelcome = () => {
+    setTourRequested(false);
+    setIsWelcomeActive(false);
+    onDismissWelcome?.();
+  };
+
+  const openTour = () => {
+    transport.pause();
+    setTourRequested(true);
+    setIsWelcomeActive(true);
+  };
 
 
   /**
@@ -492,6 +521,16 @@ function MediaPlayerScreen({
           <p className={styles.headerSubtitle}>{displayTagline}</p>
         </div>
         <div className={styles.headerRight}>
+          {!isTourActive && (
+            <button
+              type="button"
+              className={styles.gettingStartedToggleBtn}
+              onClick={openTour}
+              id="edge-tour-trigger"
+            >
+              Getting Started Tour
+            </button>
+          )}
           <Link
             href="/"
             style={{
@@ -776,28 +815,35 @@ function MediaPlayerScreen({
             }`}
             id="mock-media-welcome-overlay"
           >
-            <button
-              type="button"
-              className={styles.welcomeDismissBtn}
-              onClick={() => {
-                setIsWelcomeActive(false);
-                onDismissWelcome?.();
-              }}
-              aria-label="Dismiss guide"
-              title="Explore topics"
-            >
-              <X size={18} />
-            </button>
-            <div className={styles.welcomeContent}>
-              <h4 className={styles.welcomeIntro}>
-                {welcomeTitle}
-              </h4>
-              {welcomeParagraphs?.map((para, idx) => (
-                <p key={idx} className={styles.welcomeParagraph}>
-                  {para}
-                </p>
-              ))}
-            </div>
+            {isTourActive ? (
+              <EdgeTour
+                initialDontShow={tourDismissed}
+                onClose={closeWelcome}
+                onContact={handleContactAction}
+              />
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className={styles.welcomeDismissBtn}
+                  onClick={closeWelcome}
+                  aria-label="Dismiss guide"
+                  title="Explore topics"
+                >
+                  <X size={18} />
+                </button>
+                <div className={styles.welcomeContent}>
+                  <h4 className={styles.welcomeIntro}>
+                    {welcomeTitle}
+                  </h4>
+                  {welcomeParagraphs?.map((para, idx) => (
+                    <p key={idx} className={styles.welcomeParagraph}>
+                      {para}
+                    </p>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         ) : screenMode === "auto" && hasDescription ? (
           <div

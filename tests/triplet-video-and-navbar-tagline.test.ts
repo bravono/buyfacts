@@ -325,7 +325,8 @@ describe("TripletButton Component Extended Capabilities Test Suite", () => {
     );
     assert.ok(
       pageContent.includes("More information isn&apos;t the answer.") &&
-        pageContent.includes("helping marketers decide where to focus, what to do, and when to"),
+        pageContent.includes("helping marketers decide where to focus,") &&
+        pageContent.includes("what to do, and when to act."),
       "Hero section must display the directional buyer research lead paragraph"
     );
     assert.ok(
@@ -584,12 +585,13 @@ describe("TripletButton Component Extended Capabilities Test Suite", () => {
       "../lib/orphan-prevention"
     );
 
-    // 3-word title: all 3 words bound so neither line 1 nor line 2 has an orphan single word
+    // 3-word title: first two words bound, so a narrow pill wraps to "Validate Survey" /
+    // "Participants" instead of running the whole title under the arrow.
     const title3 = preventOrphanWords("Validate Survey Participants");
     assert.equal(
       title3,
-      "Validate\u00A0Survey\u00A0Participants",
-      "3-word titles must bind all words to prevent an isolated single-word line"
+      "Validate\u00A0Survey Participants",
+      "3-word titles must bind the first two words and leave the last free to wrap"
     );
 
     // 4-word title: pair 1+2 and 3+4 for balanced 2x2 wrapping

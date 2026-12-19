@@ -1,0 +1,267 @@
+/* Comment-doc rules (Robert, 09/02/26): graphic first and shown in full, no scrolling,
+   BuyFacts Blue text, BuyFacts gold rounded buttons with centered text, no red. */
+.page {
+  --blue: var(--color-blue-1, #00507b);
+  --blue-deep: var(--color-blue-5, #00293f);
+  --gold: var(--interactive-orange, #ff9900);
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #fff;
+  color: var(--blue);
+  overflow: hidden;
+}
+
+.page button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 8px 16px;
+  background: #f4f6f8;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #36414a;
+}
+
+.note strong {
+  color: var(--blue);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab {
+  padding: 6px 14px;
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--blue);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab[aria-pressed="true"] {
+  background: var(--blue);
+  color: #fff;
+}
+
+.cubeView {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px 16px 16px;
+}
+
+.cubeView[hidden],
+.endView[hidden] {
+  display: none;
+}
+
+.prompt {
+  text-align: center;
+}
+
+.prompt h1,
+.endCopy h2 {
+  color: inherit; /* globals.css colors headings; keep BuyFacts Blue */
+}
+
+.prompt h1 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+}
+
+.prompt p {
+  margin: 4px 0 0;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+/* Black-and-gray stage runs right up to the top content margin. */
+.stage {
+  position: relative;
+  min-height: 240px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 42%, #3b4048 0%, #16191e 58%, #08090b 100%);
+  overflow: hidden;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.stage canvas:active {
+  cursor: grabbing;
+}
+
+.status,
+.hint {
+  position: absolute;
+  margin: 0;
+  color: #d7dbe1;
+  pointer-events: none;
+}
+
+.status {
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hint {
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8125rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+}
+
+.goldBtn,
+.ghostBtn {
+  min-width: 170px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.goldBtn {
+  border: 0;
+  background: var(--gold);
+  color: var(--blue-deep);
+}
+
+.ghostBtn {
+  border: 2px solid var(--blue);
+  background: #fff;
+  color: var(--blue);
+}
+
+.goldBtn:disabled,
+.ghostBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.dots {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 24px hit area around a 12px dot */
+.dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dot::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+}
+
+.dot[aria-current="step"]::after {
+  background: var(--blue);
+}
+
+.endView {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow: auto; /* only phones ever need it; desktop fits in one screen */
+}
+
+.endInner {
+  display: grid;
+  gap: 16px 32px;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.endArt {
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 120px);
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.endCopy {
+  order: -1; /* phones: heading and caption sit directly above the graphic */
+  text-align: center;
+}
+
+.endCopy h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.endCopy p {
+  margin: 0 0 20px;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.5;
+}
+
+.endCopy .eyebrow {
+  margin-bottom: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-blue-3, #006398);
+}
+
+@media (min-width: 900px) {
+  /* Desktop: caption right beside the graphic, both visible without scrolling. */
+  .endInner {
+    grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+  }
+
+  .endCopy {
+    order: 0;
+    text-align: left;
+  }
+}

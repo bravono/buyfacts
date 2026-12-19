@@ -25,7 +25,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(3.5rem, 6vh, 6rem) 0 clamp(1.25rem, 2.5vh, 3rem) 0;
+  /* Top padding always clears the fixed navbar (16px frame band + 80px bar = 96px),
+     so on short windows the eyebrow never slides under the menu (Feedback Five, slide 1). */
+  padding: clamp(7rem, 11vh, 8rem) 0 clamp(1.25rem, 2.5vh, 3rem) 0;
   overflow-x: clip;
   overflow-y: visible;
   background-color: var(--bg-color); /* Neutral canvas background */
@@ -73,6 +75,17 @@
   justify-content: space-between;
   flex: 1;
   min-height: 0;
+}
+
+/*
+ * While a pathway card is open, lift the hero above the fixed page frame
+ * (components/BorderFrame, z-index 50) so the frame's blue band and corner
+ * triangles never cover the card. The navbar (z-index 1000) stays on top.
+ * (BeeBee's Feedback Five, slide 3.)
+ */
+.heroContent:has([id^="triplet-item-"]:hover),
+.heroContent:has([id^="triplet-item-"]:focus-within) {
+  z-index: 60;
 }
 
 .heroCompanyEyebrow {
@@ -133,6 +146,10 @@
   color: #4b5563;
   max-width: 800px;
   margin: 0 auto clamp(0.75rem, 1.6vh, 1.5rem) auto;
+}
+
+.noWrap {
+  white-space: nowrap;
 }
 
 .heroPillarsGrid {
@@ -1197,6 +1214,58 @@
   aspect-ratio: 16 / 9;
   background-color: #030202;
   overflow: hidden;
+}
+
+.cubiconFeature {
+  max-width: 960px;
+  margin: 4.5rem auto 0 auto;
+  text-align: center;
+}
+
+.cubiconFeatureTitle {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--interactive-blue);
+  margin-bottom: 1.25rem;
+}
+
+.cubiconFeatureVideo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #030202;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0, 80, 123, 0.12);
+}
+
+.videoPreviewList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.videoPreviewItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--interactive-blue);
+  background: transparent;
+  color: var(--interactive-blue);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.videoPreviewItem:hover,
+.videoPreviewItemActive {
+  background: var(--interactive-blue);
+  color: #ffffff;
 }
 
 .videoPlayer {
@@ -2272,23 +2341,5 @@
 .serviceCardClickable:focus-visible {
   outline: 2px solid var(--interactive-blue);
   outline-offset: 3px;
-}
-
-.cardClickIndicator {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--interactive-blue);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: all 0.2s ease;
-  margin-top: 0.5rem;
-}
-
-.serviceCard:hover .cardClickIndicator {
-  opacity: 1;
-  transform: translateX(0);
 }
 

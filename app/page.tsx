@@ -64,11 +64,45 @@ const RESEARCH_LIB_VIDEO_CDN =
 const TRIAD_VIDEO_CDN =
   "https://s3.buyfacts.com/buyfacts-public-assets/uploads/1792570971365-1vco29-Market_Changes_in_Real_Time_Triad.mp4";
 
+// Robert's product videos for the player below The Great Eight. Paste each
+// video's S3 URL (from /file-upload) into its src. An entry with an empty src
+// stays hidden, so these can ship before every file is uploaded. Robert is
+// adding product graphics to the standalone "for the CMO" videos; when a new
+// version arrives, upload it and replace that entry's src.
+const CMO_VIDEOS: ReadonlyArray<{ id: string; title: string; src: string }> = [
+  // File: Cubicon_Coffee_Cup_Low_Res.mp4 (Robert, Dec 17)
+  { id: "cubicon-coffee", title: "Cubicon over Coffee", src: "https://s3.buyfacts.com/buyfacts-public-assets/media/1797614125499-fakokx-Cubicon_Coffee_Cup_Low_Res.mp4" },
+  // File: the Cubicon standalone video
+  { id: "cubicon-cmo", title: "Cubicon for the CMO", src: "" },
+  // File: the Rule of Three standalone video
+  { id: "rule-of-three-cmo", title: "Rule of Three for the CMO", src: "" },
+  // File: TRIAD_Full_Overview_Revised.mp4, with graphics (Robert, Dec 17); replaces the TRIAD standalone
+  { id: "triad-cmo", title: "TRIAD for the CMO", src: "https://s3.buyfacts.com/buyfacts-public-assets/media/1797613918946-gy24hf-TRIAD_Full_Overview_Revised.mp4" },
+  // File: the Research Libs standalone video
+  { id: "research-libs-cmo", title: "Research Libs for the CMO", src: "https://s3.buyfacts.com/buyfacts-public-assets/media/1797613351145-0a4xyy-Research_Libs_-_An_Introduction_for_CMOs.mp4" },
+];
+
+// Video player below The Great Eight: the first entry plays by default and the
+// rest are listed beside it to preview. The CMO videos lead the list; entries
+// with no src are left out. Add, remove or reorder entries here as new videos
+// are uploaded.
+const GREAT_EIGHT_VIDEOS: ReadonlyArray<{ id: string; title: string; src: string }> = [
+  ...CMO_VIDEOS,
+  {
+    id: "cubicon",
+    title: "Cubicon",
+    src: "https://s3.buyfacts.com/buyfacts-public-assets/cubicon/1796643525298-hx25fh-Cubicon_self_running.mp4",
+  },
+  { id: "research-libs", title: "Research Libs", src: RESEARCH_LIB_VIDEO_CDN },
+  { id: "triad", title: "TRIAD: Market Changes in Real Time", src: TRIAD_VIDEO_CDN },
+  { id: "early-recognition", title: "Turn Early Recognition into an Affinity Advantage", src: APART_VIDEO_1_CDN },
+].filter((video) => video.src.trim() !== "");
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Toggle Coming Soon mode.
 // Set to false (and set COMING_SOON=false in middleware.ts) to show the full site.
 // ─────────────────────────────────────────────────────────────────────────────
-const COMING_SOON = true;
+const COMING_SOON = false;
 
 // Fallback icon per card when its CDN icon fails to load.
 const GREAT_EIGHT_FALLBACK_ICONS: Record<GreatEightSlug, React.ReactNode> = {
@@ -82,7 +116,15 @@ const GREAT_EIGHT_FALLBACK_ICONS: Record<GreatEightSlug, React.ReactNode> = {
   "avoid-death-from-doubt": <TrendingUp size={32} />,
 };
 
-const GREAT_EIGHT_PILL_STYLES = [styles.badgeNavy, styles.badgeBlue, styles.badgeTeal];
+const foundingCopyStyle: React.CSSProperties = {
+  color: "rgba(255, 255, 255, 0.9)",
+  fontSize: "1.05rem",
+  maxWidth: "720px",
+  lineHeight: "1.6",
+  marginBottom: "0.9rem",
+};
+
+const GREAT_EIGHT_PILL_STYLES =[styles.badgeNavy, styles.badgeBlue, styles.badgeTeal];
 
 function GreatEightCardIcon({ card }: { card: GreatEightCard }) {
   const [imageError, setImageError] = useState(false);
@@ -124,6 +166,9 @@ function HomeContent() {
     string | null
   >(null);
   const [resendStatus, setResendStatus] = useState<string | null>(null);
+  const [featuredVideoId, setFeaturedVideoId] = useState(GREAT_EIGHT_VIDEOS[0].id);
+  const featuredVideo =
+    GREAT_EIGHT_VIDEOS.find((video) => video.id === featuredVideoId) ?? GREAT_EIGHT_VIDEOS[0];
   const [apartVideo1Src, setApartVideo1Src] = useState(APART_VIDEO_1_CDN);
   const [apartVideo2Src, setApartVideo2Src] = useState(APART_VIDEO_2_CDN);
 
@@ -191,7 +236,7 @@ function HomeContent() {
         setActiveVideoModal({
           isOpen: true,
           videoUrl: RESEARCH_LIB_VIDEO_CDN,
-          title: "Faster Digital Asset Creation With ResearchLib",
+          title: "Faster Digital Asset Creation With Research Libs",
           tagline:
             "Research Libs turns survey participants into storytellers, supporting message recall and speeding content creation.",
           destinationHref: "/research-lib",
@@ -252,6 +297,9 @@ function HomeContent() {
       external: RULE_OF_THREE_DEMO.external,
       theme: "teal",
       fallbackIcon: <Layers size={20} />,
+      // The Rule of Three triangle mark (the R3 app's Rule_Of_Three_Mobile_Logo.svg), not the generic layers icon.
+      iconUrl: "/rule-of-three-icon.svg",
+      iconAlt: "Rule of Three",
       hoverCard: {
         title: "Rule of Three",
         description:
@@ -564,8 +612,10 @@ function HomeContent() {
               More information isn&apos;t the answer. BuyFacts believes that
               focused, directional buyer research repeated over time can reveal
               emerging patterns in wants, needs, attitudes, and experiences,
-              helping marketers decide where to focus, what to do, and when to
-              act.
+              helping marketers decide where to focus,{" "}
+              {/* Kept together so "to act." never ends up alone on the last line
+                  (BeeBee's Feedback Five, slide 2). */}
+              <span className={styles.noWrap}>what to do, and when to act.</span>
             </p>
 
             {/* Reusable Vibrant Triplet Pill Cards with Navbar Collapse Coordination */}
@@ -820,6 +870,8 @@ function HomeContent() {
           {/* 8 Pillar Cards Grid */}
           <div className={styles.servicesGrid}>
             {greatEightCards.map((card) => (
+              // The whole card opens the shared MediaPlayer, whose SEE IT / HEAR IT / READ IT
+              // buttons live inside the modal.
               <div
                 key={card.slug}
                 className={`${styles.serviceCard} ${styles.serviceCardClickable}`}
@@ -827,7 +879,7 @@ function HomeContent() {
                 role="button"
                 tabIndex={0}
                 aria-haspopup="dialog"
-                aria-label={`${card.number} ${card.title}: open viewpoint`}
+                aria-label={`${card.number} ${card.title}: watch, listen or read`}
                 onClick={() => setActiveGreatEightSlug(card.slug)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -853,17 +905,45 @@ function HomeContent() {
 
                 <h3 className={styles.cardTitle}>{card.title}</h3>
 
-                <div className={styles.cardClickIndicator}>
-                  <span>Read Viewpoint</span>
-                  <ArrowRight size={14} />
-                </div>
-
                 <div
                   className={styles.cardAccentBar}
                   style={{ backgroundColor: card.iconColor }}
                 />
               </div>
             ))}
+          </div>
+
+          {/* Video player below The Great Eight, with other videos to preview */}
+          <div className={styles.cubiconFeature} id="great-eight-video-player">
+            <h3 className={styles.cubiconFeatureTitle}>{featuredVideo.title}</h3>
+            <div className={styles.cubiconFeatureVideo}>
+              <video
+                key={featuredVideo.id}
+                className={styles.videoPlayer}
+                style={{ objectFit: "contain" }}
+                controls
+                playsInline
+                preload="metadata"
+                src={featuredVideo.src}
+                aria-label={`${featuredVideo.title} video`}
+              />
+            </div>
+            <div className={styles.videoPreviewList} role="group" aria-label="More videos">
+              {GREAT_EIGHT_VIDEOS.map((video) => (
+                <button
+                  key={video.id}
+                  type="button"
+                  id={`great-eight-video-${video.id}`}
+                  className={`${styles.videoPreviewItem} ${
+                    video.id === featuredVideo.id ? styles.videoPreviewItemActive : ""
+                  }`}
+                  aria-pressed={video.id === featuredVideo.id}
+                  onClick={() => setFeaturedVideoId(video.id)}
+                >
+                  <Video size={14} /> {video.title}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -941,58 +1021,35 @@ function HomeContent() {
                   lineHeight: "1.2",
                 }}
               >
-                Cubicon™ Founding Client Program
+                Become one of twelve Cubicon™ Founding Clients
               </h2>
-              <p
+              {[
+                "Before you can feel confident in what survey participants tell you, you want to feel confident about who took part. Cubicon uses short visual puzzles designed to be straightforward for people and difficult for automated systems.",
+                "BuyFacts® is inviting twelve U.S.-headquartered B2B organizations to try Cubicon on an upcoming survey or online activity. For a total of $100, you can evaluate it on your own project. Afterward, you’ll receive a one-page summary showing how many validation attempts were made, how many were completed successfully, and what BuyFacts recommends for future use.",
+                "The $100 fee is payable in advance and is nonrefundable. Your project must begin within 60 days of purchase.",
+              ].map((text) => (
+                <p key={text} style={foundingCopyStyle}>
+                  {text}
+                </p>
+              ))}
+              <h3
                 style={{
-                  color: "rgba(255, 255, 255, 0.9)",
-                  fontSize: "1.05rem",
-                  maxWidth: "720px",
-                  lineHeight: "1.6",
+                  color: "#ffffff",
+                  fontSize: "1.3rem",
+                  fontWeight: "700",
+                  margin: "1.5rem 0 0.75rem",
                 }}
               >
-                Experience the future of survey participant validation. BuyFacts
-                is inviting qualified B2B organizations to become founding users
-                of Cubicon&apos;s visual validation methods prior to pending
-                commercial launch.
-              </p>
-              <div
-                style={{
-                  display: "flex",
-                  gap: "1.5rem",
-                  marginTop: "1.5rem",
-                  flexWrap: "wrap",
-                  fontSize: "0.95rem",
-                  color: "rgba(255, 255, 255, 0.85)",
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                  }}
-                >
-                  <ShieldCheck
-                    size={18}
-                    style={{ color: "var(--interactive-orange)" }}
-                  />{" "}
-                  30% Wholesale Discount
-                </div>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                  }}
-                >
-                  <ShieldCheck
-                    size={18}
-                    style={{ color: "var(--interactive-orange)" }}
-                  />{" "}
-                  Try Cubicon in your own survey for a total of $100
-                </div>
-              </div>
+                Your Price for Future Cubicon Projects
+              </h3>
+              {[
+                "As a registered Founding Client, your starting rate for future Cubicon projects is $0.005 per touch (half a cent). Each attempt to complete a Cubicon puzzle counts as one touch, whether it succeeds or fails. If a participant tries twice, that counts as two touches.",
+                "Your per-touch rate may increase by no more than 10% over the previous year’s rate. This pricing benefit stays with you if you change employers and cannot be transferred to another person.",
+              ].map((text) => (
+                <p key={text} style={foundingCopyStyle}>
+                  {text}
+                </p>
+              ))}
             </div>
 
             <div style={{ flex: "0 0 auto" }}>
@@ -1778,20 +1835,20 @@ function HomeContent() {
               <div className={styles.imageWrapper}>
                 <img
                   src="/rahel.png"
-                  alt="Rahel"
+                  alt="Habibur Rahman Rahel"
                   className={styles.memberImg}
                 />
               </div>
               <div className={styles.memberInfo}>
-                <h3 className={styles.memberName}>Rahel</h3>
+                <h3 className={styles.memberName}>Habibur Rahman Rahel</h3>
                 <span className={styles.memberRole}>
-                  Full-Stack Web Development
+                  Lead Web Developer & Software Engineer
                 </span>
                 <p className={styles.memberBio}>
-                  Rahel is a full-stack web developer and software engineer with
-                  a focus on building scalable and efficient web applications.
-                  He has experience in front-end and back-end development,
-                  database management, and cloud services.
+                  Habibur Rahman Rahel is a full-stack web developer and software
+                  engineer with a focus on building scalable and efficient web
+                  applications. He has experience in front-end and back-end
+                  development, database management, and cloud services.
                 </p>
               </div>
             </div>
@@ -1898,7 +1955,10 @@ function HomeContent() {
 
       {/* The Great Eight viewpoint article modal */}
       {activeGreatEightCard && (
-        <GreatEightViewpointModal card={activeGreatEightCard} onClose={closeGreatEight} />
+        <GreatEightViewpointModal
+          card={activeGreatEightCard}
+          onClose={closeGreatEight}
+        />
       )}
 
       {/* Video Modal Lightbox for Hero Pathway Demonstrations */}

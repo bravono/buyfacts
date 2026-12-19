@@ -207,3 +207,16 @@
     gap: 1.25rem;
   }
 }
+
+.introVideoSection {
+  max-width: 960px;
+  margin: 0 auto 3rem auto;
+}
+
+.introVideo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #030202;
+  border-radius: 12px;
+  display: block;
+}

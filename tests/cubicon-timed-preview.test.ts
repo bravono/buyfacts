@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { noCubiconRepo } from "./test-env";
 
 const BUYFACTS_ROOT = path.resolve(__dirname, "..");
 const CUBICON_ROOT = path.resolve(BUYFACTS_ROOT, "..", "cubicon");
@@ -51,7 +52,7 @@ test("Cubicon 1-Minute Video Preview and Interactive Player Suite", async (t) =>
     // State 3: 3D Object Verification / Puzzle 3
     assert.ok(
       (content.includes("3D Object Verification") || content.includes("Puzzle 3")) &&
-      content.includes("Where does his next go"),
+      content.includes("Where does his next drink go"),
       "Must include State 3 (3D Object Verification)"
     );
   });
@@ -125,7 +126,7 @@ test("Cubicon 1-Minute Video Preview and Interactive Player Suite", async (t) =>
     );
   });
 
-  await t.test("6. Standalone Cubicon Scope Parity (No Slideshow in Standalone)", () => {
+  await t.test("6. Standalone Cubicon Scope Parity (No Slideshow in Standalone)", { skip: noCubiconRepo }, () => {
     const cubiconPath = path.join(CUBICON_ROOT, "src", "Cubicon.jsx");
     const content = fs.readFileSync(cubiconPath, "utf-8");
 
