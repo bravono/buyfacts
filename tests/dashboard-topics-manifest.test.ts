@@ -217,10 +217,25 @@ test("Dashboard Topics Manifest Suite", async (t) => {
       [fromAdmin.overview, ...fromAdmin.buttons].forEach((resolved, i) => {
         const topic = manifest.topics[i];
         assert.equal(resolved.seeItUrl, `${CDN_BASE_URL}/uploads/${topic.id}.mp4`);
-        assert.equal(resolved.readItUrl, i % 2 ? `${CDN_BASE_URL}/uploads/${topic.id}.pdf` : topic.inDepthArticleUrl ?? "");
+        // The Innovations dashboard locks READ IT to the manifest's approved documents.
+        const adminReadIt = i % 2 && !manifest.inDepthLocked ? `${CDN_BASE_URL}/uploads/${topic.id}.pdf` : topic.inDepthArticleUrl ?? "";
+        assert.equal(resolved.readItUrl, adminReadIt);
         assert.equal(resolved.hearItUrl, topic.audioUrl ?? "");
       });
     }
+    // d) On the Innovations dashboard, no link left on a database row (such as the old
+    //    Hybrid Marketing placeholder) can replace the approved In-Depth document.
+    const hybrid = LEGACY_CROSS_WIRED_URLS["btn-tl-004"].find((u) => u.endsWith(".docx"))!;
+    const locked = resolveDashboard(
+      INNOVATIONS_DASHBOARD,
+      INNOVATIONS_DASHBOARD.topics.map((topic) => ({ id: topic.buttonId, readItUrl: hybrid }))
+    );
+    [locked.overview, ...locked.buttons].forEach((resolved, i) => {
+      const topic = INNOVATIONS_DASHBOARD.topics[i];
+      assert.ok(topic.inDepthArticleUrl, `${topic.id} must have an approved In-Depth document`);
+      assert.match(topic.inDepthArticleUrl!, /_InDepth_Branded_Editorial_Review_20261022\.docx$/);
+      assert.equal(resolved.readItUrl, topic.inDepthArticleUrl, `${topic.id}: a row link must not replace the approved document`);
+    });
     // c) A legacy doc that was on a different row is a legitimate admin choice for this row.
     const cmo = topics.find((topic) => topic.id === "chief-marketing-officer")!;
     const marketingLeadership = LEGACY_CROSS_WIRED_URLS["btn-tl-006"].find((u) => u.endsWith(".docx"))!;
