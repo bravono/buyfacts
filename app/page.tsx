@@ -46,13 +46,11 @@ import TripletButtonGroup, {
 // CDN Video URLs for What Sets Us Apart subsection
 const APART_VIDEO_1_CDN =
   "https://s3.buyfacts.com/buyfacts-public-assets/products-services/1791397108403-8ixhpm-Affinity_Turn_Early_Recognition_into_An_Affinity_Advantage.mp4";
-const APART_VIDEO_1_FALLBACK =
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
+
 
 const APART_VIDEO_2_CDN =
-  "https://s3.buyfacts.com/buyfacts-public-assets/products-services/1791397108403-8ixhpm-Affinity_Turn_Early_Recognition_into_An_Affinity_Advantage.mp4";
-const APART_VIDEO_2_FALLBACK =
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4";
+  "https://s3.buyfacts.com/buyfacts-public-assets/research-imperatives/1793963987261-0crmlg-BF_ROLES_and_TOPICS_DASHBOARD_MARKETER.mp4";
+
 
 // CDN Video URLs for Hero Triplet Buttons
 // Provide a CDN URL string to launch the video modal on button press; leave empty ("") to navigate directly to the pathway page.
@@ -1298,17 +1296,13 @@ function HomeContent() {
                     playsInline
                     preload="metadata"
                     src={apartVideo1Src}
-                    onError={() => {
-                      if (apartVideo1Src !== APART_VIDEO_1_FALLBACK) {
-                        setApartVideo1Src(APART_VIDEO_1_FALLBACK);
-                      }
-                    }}
+                   
                     aria-label="Early Recognition and Spatial Intelligence Video"
                   />
                 </div>
                 <div className={styles.apartCardBody}>
                   <span className={styles.apartBadge}>
-                    <Video size={13} /> CDN Video 1
+                    <Video size={13} /> Video 1
                   </span>
                   <h4 className={styles.apartCardTitle}>
                     Early Recognition &amp; Spatial Intelligence
@@ -1332,17 +1326,13 @@ function HomeContent() {
                     playsInline
                     preload="metadata"
                     src={apartVideo2Src}
-                    onError={() => {
-                      if (apartVideo2Src !== APART_VIDEO_2_FALLBACK) {
-                        setApartVideo2Src(APART_VIDEO_2_FALLBACK);
-                      }
-                    }}
+                    
                     aria-label="Story-Based Methodology and Return on Effort Video"
                   />
                 </div>
                 <div className={styles.apartCardBody}>
                   <span className={styles.apartBadge}>
-                    <Video size={13} /> CDN Video 2
+                    <Video size={13} /> Video 2
                   </span>
                   <h4 className={styles.apartCardTitle}>
                     Story-Based Methodology &amp; Return on Effort
