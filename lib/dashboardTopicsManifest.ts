@@ -70,6 +70,12 @@ export interface DashboardManifest {
   route: string;
   /** Exactly 10 topics, position 1 first. */
   topics: readonly DashboardTopic[];
+  /**
+   * When true, READ IT always uses the manifest's In-Depth article and ignores any link
+   * stored on the database row, so a link left on a live row (such as an old placeholder
+   * document) can never show in place of the approved document.
+   */
+  inDepthLocked?: boolean;
 }
 
 const VIDEO = {
@@ -88,13 +94,22 @@ const AUDIO = {
 
 // Each document was matched to its topic by its content (title and subject), not by filename.
 const ARTICLE = {
-  cubicon: cdn("products-services/1791986842535-s0z06x-05_Participant_Validation_Description.docx"), // "Respondent Validation: Play Cubicon Puzzle Games"
-  researchLibs: cdn("products-services/1791986839478-6u694d-03_Story_Based_Surveys_Description.docx"), // "Story-Based Surveys: Dual-Based Survey Model"
-  researchPlanner: cdn("products-services/1791986839466-0qvuw9-01_Research_Planning_Description.docx"), // "Survey Define IT: Inclusive Research Definition"
-  surveyImprovement: cdn("products-services/1791986842316-4d5s6l-04_Improve_Surveys_Description.docx"), // "Survey Refine IT"
-  surveyCreation: cdn("products-services/1791986838481-n6a9ii-02_Survey_Design_Description.docx"), // "Survey Build IT"
-  surveyFieldwork: cdn("products-services/1791986843086-eow5fo-06_Survey_Fieldwork_Description.docx"), // "Survey Field IT"
   earlyRecognition: cdn("research-imperatives/1792074581945-r6aiws-08_Early_Recognition_Description.docx"), // "Early Recognition"
+} as const;
+
+// Robert's approved In-Depth documents for the Innovations dashboard, one per topic
+// (Dropbox: Web Sites / BuyFacts / Dashboards / Innovations That Save Time / P00 to P09).
+const INNOVATION_IN_DEPTH = {
+  p00: cdn("products-services/1797661362840-xgwxpo-BuyFacts_P00_Innovations_That_Save_Time_InDepth_Branded_Editorial_Review_20261022.docx"),
+  p01: cdn("products-services/1797661356800-becu7i-BuyFacts_P01_Cubicon_InDepth_Branded_Editorial_Review_20261022.docx"),
+  p02: cdn("products-services/1797661356588-ztnrjy-BuyFacts_P02_TRIAD_InDepth_Branded_Editorial_Review_20261022.docx"),
+  p03: cdn("products-services/1797661356543-n9cxuw-BuyFacts_P03_Research_Libs_InDepth_Branded_Editorial_Review_20261022.docx"),
+  p04: cdn("products-services/1797661350506-kn8iku-BuyFacts_P04_Rule_of_Three_Registered_InDepth_Branded_Editorial_Review_20261022.docx"),
+  p05: cdn("products-services/1797661350349-7ogixf-BuyFacts_P05_Research_Planner_InDepth_Branded_Editorial_Review_20261022.docx"),
+  p06: cdn("products-services/1797661349975-j10phr-BuyFacts_P06_Survey_Improvement_InDepth_Branded_Editorial_Review_20261022.docx"),
+  p07: cdn("products-services/1797661342117-gohxe1-BuyFacts_P07_Survey_Creation_InDepth_Branded_Editorial_Review_20261022.docx"),
+  p08: cdn("products-services/1797661342105-4p9x4r-BuyFacts_P08_Survey_Fieldwork_InDepth_Branded_Editorial_Review_20261022.docx"),
+  p09: cdn("products-services/1797661342123-em5fiz-BuyFacts_P09_Research_Led_Content_InDepth_Branded_Editorial_Review_20261022.docx"),
 } as const;
 
 type TopicSpec = Omit<DashboardTopic, "position" | "buttonId">;
@@ -137,23 +152,24 @@ export const INNOVATIONS_DASHBOARD: DashboardManifest = {
   title: "Innovations That Save Time",
   arcTitle: "INNOVATIONS THAT SAVE TIME",
   route: "/products-services",
+  inDepthLocked: true,
   topics: withPositions("btn-srv", [
-    { id: "innovations-that-save-time", label: "Innovations That Save Time", inDepthArticleUrl: null, videoUrl: null, audioUrl: null },
-    { id: "cubicon", label: "Cubicon", inDepthArticleUrl: ARTICLE.cubicon, videoUrl: null, audioUrl: AUDIO.cubicon },
-    { id: "triad", label: "TRIAD", inDepthArticleUrl: null, videoUrl: VIDEO.triad, audioUrl: null },
+    { id: "innovations-that-save-time", label: "Innovations That Save Time", inDepthArticleUrl: INNOVATION_IN_DEPTH.p00, videoUrl: null, audioUrl: null },
+    { id: "cubicon", label: "Cubicon", inDepthArticleUrl: INNOVATION_IN_DEPTH.p01, videoUrl: null, audioUrl: AUDIO.cubicon },
+    { id: "triad", label: "TRIAD", inDepthArticleUrl: INNOVATION_IN_DEPTH.p02, videoUrl: VIDEO.triad, audioUrl: null },
     {
       id: "research-libs",
       label: "Research Libs",
-      inDepthArticleUrl: ARTICLE.researchLibs,
+      inDepthArticleUrl: INNOVATION_IN_DEPTH.p03,
       videoUrl: VIDEO.researchLibs,
       audioUrl: null,
     },
-    { id: "rule-of-three", label: "Rule of Three", inDepthArticleUrl: null, videoUrl: null, audioUrl: null },
-    { id: "research-planner", label: "Research Planner", inDepthArticleUrl: ARTICLE.researchPlanner, videoUrl: null, audioUrl: null },
-    { id: "survey-improvement", label: "Survey Improvement", inDepthArticleUrl: ARTICLE.surveyImprovement, videoUrl: null, audioUrl: null },
-    { id: "survey-creation", label: "Survey Creation", inDepthArticleUrl: ARTICLE.surveyCreation, videoUrl: null, audioUrl: null },
-    { id: "survey-fieldwork", label: "Survey Fieldwork", inDepthArticleUrl: ARTICLE.surveyFieldwork, videoUrl: null, audioUrl: null },
-    { id: "research-led-content", label: "Research-Led Content", inDepthArticleUrl: null, videoUrl: null, audioUrl: null },
+    { id: "rule-of-three", label: "Rule of Three", inDepthArticleUrl: INNOVATION_IN_DEPTH.p04, videoUrl: null, audioUrl: null },
+    { id: "research-planner", label: "Research Planner", inDepthArticleUrl: INNOVATION_IN_DEPTH.p05, videoUrl: null, audioUrl: null },
+    { id: "survey-improvement", label: "Survey Improvement", inDepthArticleUrl: INNOVATION_IN_DEPTH.p06, videoUrl: null, audioUrl: null },
+    { id: "survey-creation", label: "Survey Creation", inDepthArticleUrl: INNOVATION_IN_DEPTH.p07, videoUrl: null, audioUrl: null },
+    { id: "survey-fieldwork", label: "Survey Fieldwork", inDepthArticleUrl: INNOVATION_IN_DEPTH.p08, videoUrl: null, audioUrl: null },
+    { id: "research-led-content", label: "Research-Led Content", inDepthArticleUrl: INNOVATION_IN_DEPTH.p09, videoUrl: null, audioUrl: null },
   ]),
 };
 
@@ -244,7 +260,11 @@ function pickUrl(topic: DashboardTopic, rowUrl: string | null | undefined, manif
   return url && !isLegacyCrossWiredUrl(topic.buttonId, url) ? url : manifestUrl ?? "";
 }
 
-function resolveTopic(topic: DashboardTopic, row: DashboardButtonRow | undefined): ResolvedDashboardTopic {
+function resolveTopic(
+  topic: DashboardTopic,
+  row: DashboardButtonRow | undefined,
+  inDepthLocked = false
+): ResolvedDashboardTopic {
   // descriptionText is the full text; description is the shorter legacy summary.
   const descriptionText = text(row?.descriptionText) || text(row?.description);
   return {
@@ -255,7 +275,9 @@ function resolveTopic(topic: DashboardTopic, row: DashboardButtonRow | undefined
     paragraphs: descriptionText.split(/\r?\n+/).map((p) => p.trim()).filter(Boolean),
     seeItUrl: pickUrl(topic, row?.seeItUrl, topic.videoUrl),
     hearItUrl: pickUrl(topic, row?.hearItUrl, topic.audioUrl),
-    readItUrl: pickUrl(topic, row?.readItUrl, topic.inDepthArticleUrl),
+    readItUrl: inDepthLocked
+      ? topic.inDepthArticleUrl ?? ""
+      : pickUrl(topic, row?.readItUrl, topic.inDepthArticleUrl),
   };
 }
 
@@ -272,7 +294,7 @@ export function resolveDashboard(
   const rowsById = new Map(rows.map((row) => [row.id, row]));
   const [overviewTopic, ...buttonTopics] = manifest.topics;
   return {
-    overview: resolveTopic(overviewTopic, rowsById.get(overviewTopic.buttonId)),
-    buttons: buttonTopics.map((topic) => resolveTopic(topic, rowsById.get(topic.buttonId))),
+    overview: resolveTopic(overviewTopic, rowsById.get(overviewTopic.buttonId), manifest.inDepthLocked),
+    buttons: buttonTopics.map((topic) => resolveTopic(topic, rowsById.get(topic.buttonId), manifest.inDepthLocked)),
   };
 }
