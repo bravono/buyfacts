@@ -74,6 +74,17 @@
   min-height: 0;
 }
 
+/*
+ * While a pathway card is open, lift the hero above the fixed page frame
+ * (components/BorderFrame, z-index 50) so the frame's blue band and corner
+ * triangles never cover the card. The navbar (z-index 1000) stays on top.
+ * (BeeBee's Feedback Five, slide 3.)
+ */
+.heroContent:has([id^="triplet-item-"]:hover),
+.heroContent:has([id^="triplet-item-"]:focus-within) {
+  z-index: 60;
+}
+
 .heroCompanyEyebrow {
   font-family: var(--font-sans);
   font-size: clamp(0.78rem, 0.9vw, 0.88rem);
@@ -132,7 +143,11 @@
   color: #4b5563;
   max-width: 800px;
   margin: 0 auto clamp(0.75rem, 1.6vh, 1.5rem) auto;
-  text-wrap: balance;
+  text-wrap: balance; 
+}
+
+.noWrap {
+  white-space: nowrap;
 }
 
 .heroPillarsGrid {

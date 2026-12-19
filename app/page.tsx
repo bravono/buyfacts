@@ -64,10 +64,30 @@ const RESEARCH_LIB_VIDEO_CDN =
 const TRIAD_VIDEO_CDN =
   "https://s3.buyfacts.com/buyfacts-public-assets/uploads/1792570971365-1vco29-Market_Changes_in_Real_Time_Triad.mp4";
 
+// Robert's product videos for the player below The Great Eight. Paste each
+// video's S3 URL (from /file-upload) into its src. An entry with an empty src
+// stays hidden, so these can ship before every file is uploaded. Robert is
+// adding product graphics to the standalone "for the CMO" videos; when a new
+// version arrives, upload it and replace that entry's src.
+const CMO_VIDEOS: ReadonlyArray<{ id: string; title: string; src: string }> = [
+  // File: Cubicon_Coffee_Cup_Low_Res.mp4 (Robert, Dec 17)
+  { id: "cubicon-coffee", title: "Cubicon over Coffee", src: "" },
+  // File: the Cubicon standalone video
+  { id: "cubicon-cmo", title: "Cubicon for the CMO", src: "" },
+  // File: the Rule of Three standalone video
+  { id: "rule-of-three-cmo", title: "Rule of Three for the CMO", src: "" },
+  // File: TRIAD_Full_Overview_Revised.mp4, with graphics (Robert, Dec 17); replaces the TRIAD standalone
+  { id: "triad-cmo", title: "TRIAD for the CMO", src: "" },
+  // File: the Research Libs standalone video
+  { id: "research-libs-cmo", title: "Research Libs for the CMO", src: "" },
+];
+
 // Video player below The Great Eight: the first entry plays by default and the
-// rest are listed beside it to preview. Add, remove or reorder entries here as
-// new videos are uploaded.
+// rest are listed beside it to preview. The CMO videos lead the list; entries
+// with no src are left out. Add, remove or reorder entries here as new videos
+// are uploaded.
 const GREAT_EIGHT_VIDEOS: ReadonlyArray<{ id: string; title: string; src: string }> = [
+  ...CMO_VIDEOS,
   {
     id: "cubicon",
     title: "Cubicon",
@@ -76,7 +96,7 @@ const GREAT_EIGHT_VIDEOS: ReadonlyArray<{ id: string; title: string; src: string
   { id: "research-libs", title: "Research Libs", src: RESEARCH_LIB_VIDEO_CDN },
   { id: "triad", title: "TRIAD: Market Changes in Real Time", src: TRIAD_VIDEO_CDN },
   { id: "early-recognition", title: "Turn Early Recognition into an Affinity Advantage", src: APART_VIDEO_1_CDN },
-];
+].filter((video) => video.src.trim() !== "");
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Toggle Coming Soon mode.
@@ -277,6 +297,9 @@ function HomeContent() {
       external: RULE_OF_THREE_DEMO.external,
       theme: "teal",
       fallbackIcon: <Layers size={20} />,
+      // The Rule of Three triangle mark (the R3 app's Rule_Of_Three_Mobile_Logo.svg), not the generic layers icon.
+      iconUrl: "/rule-of-three-icon.svg",
+      iconAlt: "Rule of Three",
       hoverCard: {
         title: "Rule of Three",
         description:
@@ -589,8 +612,10 @@ function HomeContent() {
               More information isn&apos;t the answer. BuyFacts believes that
               focused, directional buyer research repeated over time can reveal
               emerging patterns in wants, needs, attitudes, and experiences,
-              helping marketers decide where to focus, what to do, and when to
-              act.
+              helping marketers decide where to focus,{" "}
+              {/* Kept together so "to act." never ends up alone on the last line
+                  (BeeBee's Feedback Five, slide 2). */}
+              <span className={styles.noWrap}>what to do, and when to act.</span>
             </p>
 
             {/* Reusable Vibrant Triplet Pill Cards with Navbar Collapse Coordination */}
