@@ -262,14 +262,14 @@ export default function Navbar({
             CUBICON
           </Link>
 
-          <Link
+          {/* <Link
             href="/vault"
             className={`${styles.navLink} ${isVaultActive ? styles.navLinkActive : ""}`}
             id="nav-link-vault"
             onClick={() => setIsContactCollapsed(false)}
           >
             CONTENT VAULT
-          </Link>
+          </Link> */}
 
           <Link
             href="/#about"

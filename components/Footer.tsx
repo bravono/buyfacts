@@ -49,7 +49,7 @@ export default function Footer() {
                   <Link href={RULE_OF_THREE_DEMO.href}>Rule of Three</Link>
                 )}
               </li>
-              <li><Link href="/#portfolio">Thought Leadership</Link></li>
+              <li><Link href="/thought-leadership">Thought Leadership</Link></li>
             </ul>
           </div>
         </div>
