@@ -1640,7 +1640,7 @@ export default function CubiconPage() {
               <h3 className={styles.cardTitle}>Visual Validation Methods</h3>
               <p className={styles.cardText}>
                 Cubicon improves human survey participation through visual
-                validation methods that automated bots are incapable evaluating.
+                validation methods that automated bots are incapable of evaluating.
               </p>
             </div>
 
